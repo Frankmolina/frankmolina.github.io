@@ -4,22 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Francisco Javier Molina Serrano · Laboratorio QA Móvil Físico y Accesibilidad Ley 11/2023</title>
-  <meta name="description" content="Especialista QA independiente con laboratorio de dispositivos móviles físicos en España (iPhone SE, iPhone 15 Pro Max, iPad y Galaxy S23 Ultra). Auditorías UNE-EN 301 549 (Ley 11/2023) en marca blanca para estudios web y embudo de compra para pymes.">
+  <meta name="description" content="Laboratorio independiente de QA funcional y accesibilidad móvil en hardware físico (España). Auditorías UNE-EN 301 549 (Ley 11/2023) sobre iPhone SE, iPhone 15 Pro Max, iPad y Galaxy S23 Ultra. Marca blanca para estudios web (750 € + IVA) y embudo pyme (890 € + IVA).">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://molinaqa.es/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%231d4ed8' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%234ade80'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='800' font-size='24'%3EMQ%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Francisco Javier Molina Serrano · Laboratorio QA Móvil Físico (Ley 11/2023)">
-  <meta property="og:description" content="Auditorías manuales UNE-EN 301 549 y QA de checkout sobre iOS y Android físicos. Marca blanca para estudios web (750 € + IVA) y pymes e-commerce (890 € + IVA).">
+  <meta property="og:description" content="Inspección manual sobre dispositivos iOS y Android reales. Marca blanca técnica para estudios web (750 € + IVA) y auditoría quirúrgica de checkout para pymes (890 € + IVA).">
   <meta property="og:url" content="https://molinaqa.es/">
+  <meta property="og:image" content="https://molinaqa.es/assets/hero-workbench.webp">
   <style>
     :root {
       --bg: #ffffff;
       --surface: #f8fafc;
       --surface-2: #f1f5f9;
-      --dark-bg: #0f172a;
-      --dark-surface: #1e293b;
+      --obsidian: #070b14;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
       --border: #cbd5e1;
       --border-strong: #64748b;
       --ink: #0f172a;
@@ -41,6 +45,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       font-family: var(--sans);
       font-size: 100%;
@@ -48,6 +56,7 @@
       color: var(--ink);
       background-color: var(--bg);
       scroll-behavior: smooth;
+      font-variant-numeric: tabular-nums;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -69,8 +78,14 @@
       overflow-wrap: anywhere;
     }
 
-    p, a, button, li, h1, h2, h3, h4, td, th, code, pre, div, dt, dd {
+    p, a, button, li, h1, h2, h3, h4, td, th, code, pre, div, figcaption, legend {
       overflow-wrap: anywhere;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+      height: auto;
     }
 
     .skip-link {
@@ -83,7 +98,7 @@
       min-height: 48px;
       min-width: 48px;
       padding: 12px 18px;
-      background-color: var(--dark-bg);
+      background-color: var(--accent);
       color: #ffffff;
       font-weight: 700;
       text-decoration: none;
@@ -93,7 +108,7 @@
 
     .skip-link:focus {
       left: 12px;
-      outline: 3px solid var(--accent);
+      outline: 3px solid #93c5fd;
       outline-offset: 2px;
     }
 
@@ -105,24 +120,25 @@
       border-radius: 4px;
     }
 
-    .dark-panel a:focus-visible {
+    .dark-zone a:focus-visible,
+    .dark-zone button:focus-visible {
       outline-color: #93c5fd;
     }
 
     .wrap {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    /* Barra superior estática: cero oclusión fija en móvil (Cl. 9.1.4.10) */
+    /* Cabecera estática: cero oclusión fija en viewport móvil 375x667 al 200% (Cl. 9.1.4.10) */
     .topbar {
       position: static;
-      background-color: var(--dark-bg);
+      background-color: var(--obsidian);
       color: #f8fafc;
-      border-bottom: 1px solid #334155;
-      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 0;
     }
 
     .topbar-inner {
@@ -135,22 +151,22 @@
 
     .brand-id {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       line-height: 1.45;
       color: #f8fafc;
     }
 
-    .status-dot {
+    .led-dot {
       display: inline-block;
       width: 9px;
       height: 9px;
-      margin-right: 6px;
+      margin-right: 7px;
       vertical-align: middle;
       border-radius: 50%;
       background-color: #4ade80;
-      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
     }
 
     .nav-list {
@@ -168,14 +184,14 @@
       justify-content: center;
       min-height: 44px;
       min-width: 44px;
-      padding: 8px 12px;
+      padding: 8px 13px;
       color: #f8fafc;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       border-radius: 6px;
       border: 1px solid #334155;
-      background-color: rgba(255, 255, 255, 0.04);
+      background-color: #0f172a;
     }
 
     .nav-link:hover {
@@ -183,67 +199,70 @@
       border-color: #93c5fd;
     }
 
-    /* Hero de ingeniería */
+    /* HERO CINEMATOGRÁFICO DE INGENIERÍA */
     .hero {
-      background-color: var(--surface);
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 22px 22px;
-      border-bottom: 2px solid var(--ink);
-      padding: 36px 0 34px;
+      background-color: var(--obsidian);
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #f8fafc;
+      padding: 36px 0 44px;
+      border-bottom: 3px solid #1d4ed8;
     }
 
-    .hero-box {
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px 20px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 960px) {
       .hero {
-        padding: 48px 0 44px;
+        padding: 56px 0 64px;
       }
-      .hero-box {
-        padding: 34px 36px;
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 36px;
       }
     }
 
-    .eyebrow {
+    .eyebrow-dark {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin: 0 0 10px;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin: 0 0 12px;
     }
 
-    h1 {
-      font-size: clamp(1.55rem, 3.5vw, 2.35rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin: 0 0 14px;
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
       font-weight: 800;
-      color: var(--ink);
+      color: #ffffff;
     }
 
-    .hero-sub {
+    .hero-lead {
       font-size: 1.05rem;
-      color: var(--ink-muted);
-      margin: 0 0 22px;
-      max-width: 840px;
+      line-height: 1.62;
+      color: #cbd5e1;
+      margin: 0 0 24px;
     }
 
-    .hero-sub strong {
-      color: var(--ink);
+    .hero-lead strong {
+      color: #ffffff;
     }
 
     .cta-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .btn {
@@ -254,12 +273,14 @@
       min-height: 48px;
       min-width: 48px;
       padding: 12px 18px;
-      font-size: 0.96rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
       font-weight: 700;
       line-height: 1.3;
       text-decoration: none;
       border-radius: 6px;
       border: 2px solid transparent;
+      cursor: pointer;
       text-align: center;
     }
 
@@ -281,8 +302,19 @@
     }
 
     .btn-dark:hover {
+      background-color: var(--slate-800);
+      border-color: var(--slate-800);
+    }
+
+    .btn-ghost-dark {
+      background-color: #0f172a;
+      border-color: #64748b;
+      color: #f8fafc;
+    }
+
+    .btn-ghost-dark:hover {
       background-color: #1e293b;
-      border-color: #1e293b;
+      border-color: #93c5fd;
     }
 
     .btn-outline {
@@ -295,72 +327,156 @@
       background-color: var(--accent-soft);
     }
 
-    .telemetry-bar {
+    /* Monitor de telemetría con vídeo Google Flow */
+    .workbench-monitor {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .monitor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: #020617;
+      border-bottom: 1px solid #1e293b;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .monitor-bar code {
+      background-color: #1e293b;
+      color: #93c5fd;
+      border-color: #334155;
+    }
+
+    .monitor-video-wrap {
+      background-color: #020617;
+      position: relative;
+    }
+
+    .monitor-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background-color: #020617;
+    }
+
+    .monitor-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background-color: #0f172a;
+      border-top: 1px solid #1e293b;
+    }
+
+    .port-chips {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .media-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .media-ctrl-btn:hover {
+      background-color: #334155;
+      border-color: #93c5fd;
+    }
+
+    .hero-metrics {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #1e293b;
     }
 
     @media (min-width: 768px) {
-      .telemetry-bar {
+      .hero-metrics {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    .telemetry-item {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
+    .metric-tile {
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
     }
 
-    .telemetry-item strong {
+    .metric-tile strong {
       display: block;
       font-family: var(--mono);
-      font-size: 0.84rem;
-      color: var(--ink);
-      margin-bottom: 2px;
+      font-size: 0.82rem;
+      color: #86efac;
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
     }
 
-    /* Secciones principales */
+    /* CUERPO PRINCIPAL */
     main {
-      padding: 38px 0 52px;
+      padding: 44px 0 60px;
     }
 
     .sec {
-      margin-bottom: 48px;
+      margin-bottom: 56px;
     }
 
     .sec-head {
-      margin-bottom: 20px;
-      padding-bottom: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
       border-bottom: 2px solid var(--ink);
     }
 
     .sec-tag {
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
-      margin: 0 0 4px;
+      margin: 0 0 5px;
     }
 
     h2 {
-      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
-      line-height: 1.25;
+      font-size: clamp(1.32rem, 2.5vw, 1.75rem);
+      line-height: 1.22;
+      letter-spacing: -0.018em;
       margin: 0;
       font-weight: 800;
       color: var(--ink);
     }
 
     h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       line-height: 1.3;
       margin: 0 0 8px;
       font-weight: 800;
@@ -386,17 +502,16 @@
       border: 1px solid var(--border);
     }
 
-    /* Grids Mobile-First (1 columna en 375px para Reflow 200% impecable) */
     .grid-2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .grid-4 {
@@ -420,7 +535,6 @@
       }
     }
 
-    /* Bloques de alerta legal y tarjetas */
     .legal-banner {
       background-color: var(--alert-bg);
       border: 1px solid #fecaca;
@@ -447,8 +561,8 @@
     .card {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: 22px 20px;
       min-width: 0;
     }
 
@@ -470,53 +584,94 @@
       margin-bottom: 0;
     }
 
-    /* Diagramas técnicos visuales de laboratorio (SVG + Telemetría) */
-    .lab-visual-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-      margin-top: 22px;
+    /* CONSOLA INTERACTIVA DE INSPECCIÓN + AUDIO STUDIO */
+    .interactive-lab {
+      margin-top: 26px;
+      background-color: var(--obsidian);
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 22px 18px;
     }
 
-    @media (min-width: 860px) {
-      .lab-visual-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (min-width: 768px) {
+      .interactive-lab {
+        padding: 28px 28px;
       }
     }
 
-    .dark-panel {
-      background-color: var(--dark-bg);
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 18px;
-      min-width: 0;
-    }
-
-    .dark-panel h3 {
+    .interactive-lab h3 {
       color: #ffffff;
-      font-size: 1.02rem;
+      font-size: 1.2rem;
       margin-bottom: 6px;
     }
 
-    .dark-panel p {
+    .interactive-lab p {
       color: #cbd5e1;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
     }
 
-    .dark-panel code {
-      background-color: var(--dark-surface);
+    .interactive-lab code {
+      background-color: #1e293b;
       color: #93c5fd;
       border-color: #334155;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 16px;
+      background-color: #0f172a;
+      color: #cbd5e1;
+      border: 1.5px solid #334155;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tab-btn:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--accent);
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .sim-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .sim-split {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
     }
 
     .svg-frame {
       background-color: #020617;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
+      padding: 12px;
     }
 
     .svg-diagram {
@@ -525,15 +680,29 @@
       display: block;
     }
 
+    .trace-box {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .trace-box h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
     .trace-log {
       font-family: var(--mono);
       font-size: 0.82rem;
-      line-height: 1.5;
+      line-height: 1.55;
       background-color: #020617;
-      border: 1px solid #334155;
+      border: 1px solid #1e293b;
       border-radius: 6px;
       padding: 12px;
       color: #e2e8f0;
+      margin-top: 10px;
     }
 
     .trace-bad {
@@ -546,7 +715,49 @@
       font-weight: 700;
     }
 
-    /* Banco físico de dispositivos */
+    .audio-studio-box {
+      margin-top: 14px;
+      padding: 14px;
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 8px;
+    }
+
+    .audio-transcript {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+
+    /* SHOWCASE FOTOGRÁFICO BANCO FÍSICO (NANO BANANA 3) */
+    .bench-figure {
+      margin: 0 0 22px;
+      background-color: var(--obsidian);
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .bench-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .bench-caption {
+      padding: 12px 16px;
+      background-color: var(--slate-900);
+      color: #cbd5e1;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      border-top: 1px solid #334155;
+    }
+
+    .bench-caption strong {
+      color: #86efac;
+    }
+
     .device-card {
       background-color: #ffffff;
       border: 1px solid var(--border);
@@ -561,7 +772,7 @@
 
     .device-meta {
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--accent);
       background-color: var(--accent-soft);
@@ -577,22 +788,41 @@
       padding-top: 10px;
       border-top: 1px dashed var(--border);
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--ink-muted);
     }
 
-    /* Casos reales anonimizados */
+    /* CASOS REALES ANONIMIZADOS CON MACRO STUDIO */
     .case-card {
       background-color: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       min-width: 0;
+    }
+
+    .case-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background-color: var(--obsidian);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
     }
 
     .case-label {
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--alert-ink);
@@ -610,7 +840,7 @@
       background-color: var(--ok-bg);
       border-left: 3px solid var(--ok-border);
       border-radius: 4px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--ink);
     }
 
@@ -618,11 +848,87 @@
       color: var(--ok-ink);
     }
 
-    /* Tarifas cerradas */
+    /* VERIFICADOR INTERACTIVO DE OBLIGATORIEDAD LEY 11/2023 */
+    .checker-box {
+      background-color: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 22px 18px;
+    }
+
+    @media (min-width: 768px) {
+      .checker-box {
+        padding: 28px 28px;
+      }
+    }
+
+    .checker-fieldset {
+      border: none;
+      margin: 0 0 16px;
+      padding: 0;
+    }
+
+    .checker-legend {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding: 0;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 16px;
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.91rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .choice-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .checker-result {
+      margin-top: 18px;
+      padding: 18px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+    }
+
+    .checker-result h3 {
+      margin-bottom: 6px;
+    }
+
+    /* TARIFAS CERRADAS */
     .pricing-card {
       background-color: #ffffff;
       border: 2px solid var(--ink);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
@@ -632,13 +938,13 @@
 
     @media (min-width: 768px) {
       .pricing-card {
-        padding: 28px 26px;
+        padding: 30px 28px;
       }
     }
 
     .pricing-card-agency {
       border-color: var(--accent);
-      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
+      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.09);
     }
 
     .audience-badge {
@@ -656,17 +962,17 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 8px 12px;
-      margin: 10px 0 14px;
-      padding-bottom: 12px;
+      margin: 10px 0 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
     .price-amount {
-      font-size: 1.85rem;
+      font-size: 2rem;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.05;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .price-vat {
@@ -687,7 +993,7 @@
 
     .hook-box p {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink);
     }
 
@@ -698,12 +1004,12 @@
       gap: 10px;
     }
 
-    /* Tabla comparativa técnica */
+    /* TABLA COMPARATIVA */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       background-color: #ffffff;
     }
 
@@ -715,7 +1021,7 @@
     }
 
     th {
-      background-color: var(--dark-bg);
+      background-color: var(--slate-900);
       color: #ffffff;
       padding: 12px 14px;
       font-weight: 700;
@@ -733,31 +1039,45 @@
       border-bottom: none;
     }
 
-    /* Pasos de trabajo */
     .step-num {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: #ffffff;
       background-color: var(--ink);
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 4px;
       margin-bottom: 8px;
     }
 
-    /* Bloque de contacto directo */
+    /* PANEL DE CONTACTO */
     .contact-panel {
-      background-color: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 24px 20px;
+      background-color: var(--obsidian);
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 26px 20px;
     }
 
     @media (min-width: 768px) {
       .contact-panel {
-        padding: 30px 32px;
+        padding: 34px 36px;
       }
+    }
+
+    .contact-panel .sec-tag {
+      color: #93c5fd;
+    }
+
+    .contact-panel h2 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .contact-panel p {
+      color: #cbd5e1;
+      max-width: 780px;
     }
 
     .email-pill {
@@ -765,27 +1085,27 @@
       align-items: center;
       min-height: 48px;
       min-width: 48px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       font-family: var(--mono);
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      color: var(--accent);
-      background-color: #ffffff;
-      border: 2px solid var(--accent);
+      color: #ffffff;
+      background-color: #0f172a;
+      border: 2px solid #93c5fd;
       border-radius: 6px;
       text-decoration: none;
-      margin: 6px 0 16px;
+      margin: 8px 0 20px;
     }
 
     .email-pill:hover {
-      background-color: var(--accent-soft);
+      background-color: #1e293b;
     }
 
-    /* Pie de página */
+    /* FOOTER */
     footer {
       background-color: var(--surface);
       border-top: 2px solid var(--border);
-      padding: 28px 0 34px;
+      padding: 28px 0 36px;
       font-size: 0.9rem;
       color: var(--ink-muted);
     }
@@ -829,7 +1149,7 @@
     }
 
     .audit-seal {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 14px;
       background-color: var(--ok-bg);
       border: 1px solid #a7f3d0;
@@ -844,15 +1164,15 @@
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-  <header class="topbar">
+  <header class="topbar dark-zone">
     <div class="wrap topbar-inner">
       <div class="brand-id">
-        <span class="status-dot" aria-hidden="true"></span>
-        <strong>MOLINAQA.ES</strong> · LABORATORIO FÍSICO iOS / ANDROID · ESPAÑA
+        <span class="led-dot" aria-hidden="true"></span><strong>MOLINAQA.ES</strong> · LABORATORIO FÍSICO iOS / iPadOS / ANDROID · ESPAÑA
       </div>
       <nav aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a class="nav-link" href="#marco-legal">Ley 11/2023</a></li>
+          <li><a class="nav-link" href="#simulador">Inspector vivo</a></li>
           <li><a class="nav-link" href="#banco-fisico">Banco físico</a></li>
           <li><a class="nav-link" href="#casos">Casos reales</a></li>
           <li><a class="nav-link" href="#tarifas">Tarifas</a></li>
@@ -863,41 +1183,69 @@
     </div>
   </header>
 
-  <div class="hero" role="region" aria-label="Presentación del laboratorio">
+  <!-- HERO B2B CON MONITOR DE VÍDEO DEL BANCO DE PRUEBAS -->
+  <div class="hero dark-zone" role="region" aria-label="Presentación del laboratorio físico MolinaQA">
     <div class="wrap">
-      <div class="hero-box">
-        <p class="eyebrow">Francisco Javier Molina Serrano · Especialista QA Independiente · Laboratorio de Dispositivos Móviles Físicos (España)</p>
-        <h1>Auditoría técnica de accesibilidad móvil (Ley 11/2023) y embudo de compra en hardware físico real</h1>
-        <p class="hero-sub">
-          Ejecuto personalmente cada inspección sobre terminales físicos iOS, iPadOS y Android en mesa, sin emuladores y sin vender escaneos automáticos como si fueran auditorías. Trabajo en dos líneas cerradas: <strong>marca blanca técnica para estudios web (4 a 25 personas)</strong> y <strong>revisión quirúrgica de checkout para pymes de comercio electrónico</strong>.
-        </p>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow-dark">Francisco Javier Molina Serrano · Especialista QA Independiente · Laboratorio de Dispositivos Móviles Físicos (España)</p>
+          <h1>Auditoría técnica de accesibilidad móvil (Ley 11/2023) y embudo de compra en hardware físico real</h1>
+          <p class="hero-lead">
+            Conecto cada tienda online o aplicación nativa a cuatro dispositivos físicos reales en mesa para destapar los bloqueos de venta que Lighthouse da por buenos. Trabajo sin humo de agencia grande y con dos tarifas cerradas: <strong>marca blanca para estudios web (750 € + IVA)</strong> y <strong>revisión quirúrgica de checkout para pymes (890 € + IVA)</strong>.
+          </p>
 
-        <!-- EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es cuando esté operativo el buzón de dominio -->
-        <div class="cta-group">
-          <a class="btn btn-primary" href="mailto:frankmolinaser@gmail.com?subject=Marca%20Blanca%20Estudio%20Web%20%C2%B7%20Clip%2015s%20%2F%20Auditoria%20750%E2%82%AC&amp;body=Hola%20Javier%2C%0A%0ASomos%20un%20estudio%20web%20y%20queremos%20valorar%20una%20auditoria%20en%20marca%20blanca%20(750%20EUR%20%2B%20IVA)%20o%20ver%20el%20clip%20gratuito%20de%2015%20segundos%20sobre%20esta%20URL%3A%0A%0A-%20URL%20o%20app%3A%20%0A-%20Stack%20(Shopify%20%2F%20PrestaShop%20%2F%20WooCommerce%20%2F%20a%20medida)%3A%20%0A">
-            Estudio Web: Marca Blanca (750 € + IVA)
-          </a>
-          <a class="btn btn-dark" href="mailto:frankmolinaser@gmail.com?subject=Auditoria%20Embudo%20Pyme%20E-Commerce%20(890%E2%82%AC)%20%C2%B7%20Ley%2011%2F2023&amp;body=Hola%20Javier%2C%0A%0AQueremos%20revisar%20el%20embudo%20de%20compra%20movil%20y%20el%20cumplimiento%20de%20la%20Ley%2011%2F2023%20(890%20EUR%20%2B%20IVA)%20en%20nuestra%20tienda%3A%0A%0A-%20URL%20de%20la%20tienda%3A%20%0A-%20Pasarelas%20de%20pago%20activas%3A%20%0A">
-            Pyme E-Commerce: Embudo (890 € + IVA)
-          </a>
-          <a class="btn btn-outline" href="muestra-marca-blanca.pdf">
-            Descargar muestra de informe (PDF)
-          </a>
+          <!-- EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es -->
+          <div class="cta-group">
+            <a class="btn btn-primary" href="mailto:frankmolinaser@gmail.com?subject=Marca%20Blanca%20Estudio%20Web%20%C2%B7%20Clip%2015s%20%2F%20Auditoria%20750%E2%82%AC&amp;body=Hola%20Javier%2C%0A%0ASomos%20un%20estudio%20web%20y%20queremos%20valorar%20una%20auditoria%20en%20marca%20blanca%20(750%20EUR%20%2B%20IVA)%20o%20recibir%20el%20clip%20gratuito%20de%2015%20segundos%20sobre%20esta%20URL%3A%0A%0A-%20URL%20o%20app%3A%20%0A-%20Stack%20(Shopify%20%2F%20PrestaShop%20%2F%20WooCommerce%20%2F%20a%20medida)%3A%20%0A">
+              Estudio Web: Marca Blanca (750 € + IVA)
+            </a>
+            <a class="btn btn-ghost-dark" href="mailto:frankmolinaser@gmail.com?subject=Auditoria%20Embudo%20Pyme%20E-Commerce%20(890%E2%82%AC)%20%C2%B7%20Ley%2011%2F2023&amp;body=Hola%20Javier%2C%0A%0AQueremos%20revisar%20el%20embudo%20de%20compra%20movil%20y%20el%20cumplimiento%20de%20la%20Ley%2011%2F2023%20(890%20EUR%20%2B%20IVA)%20en%20nuestra%20tienda%3A%0A%0A-%20URL%20de%20la%20tienda%3A%20%0A-%20Pasarelas%20de%20pago%20activas%3A%20%0A">
+              Pyme E-Commerce: Embudo (890 € + IVA)
+            </a>
+            <a class="btn btn-ghost-dark" href="muestra-marca-blanca.pdf">
+              Ver muestra de informe (PDF)
+            </a>
+          </div>
         </div>
 
-        <div class="telemetry-bar">
-          <div class="telemetry-item">
-            <strong>HARDWARE REAL EN MESA</strong>
-            iPhone SE 3ª Gen, iPhone 15 Pro Max, iPad 10ª Gen y Galaxy S23 Ultra (XCUITest + UiAutomator).
+        <div class="workbench-monitor">
+          <div class="monitor-bar">
+            <strong>TELEMETRÍA USB · BANCO FÍSICO EN MESA</strong>
+            <code>XCUITest + UiAutomator</code>
           </div>
-          <div class="telemetry-item">
-            <strong>CÓDIGO + VÍDEO MP4 + RE-TEST</strong>
-            Parches exactos para Liquid, PrestaShop, PHP o React, clips limpios por fallo y 1 revisión posterior incluida.
+          <div class="monitor-video-wrap">
+            <video
+              id="hero-bench-video"
+              class="monitor-video"
+              src="assets/hero-workbench-flow.mp4"
+              poster="assets/hero-workbench.webp"
+              autoplay
+              loop
+              muted
+              playsinline
+              aria-label="Secuencia visual del banco de cuatro dispositivos móviles físicos conectados por cable USB-C mostrando recuadros de enfoque de accesibilidad"></video>
           </div>
-          <div class="telemetry-item">
-            <strong>COHERENCIA TÉCNICA 0/100</strong>
-            Esta web pasa nuestro propio escáner pericial con 0 bloqueos, 0 cookies y 0 scripts de rastreo.
+          <div class="monitor-footer">
+            <div class="port-chips">SE 375pt · 15 Pro Max · iPad 10ª · S23 Ultra QA</div>
+            <button type="button" id="toggle-video-btn" class="media-ctrl-btn" aria-pressed="false">
+              Pausar vídeo
+            </button>
           </div>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-tile">
+          <strong>4 TERMINALES FÍSICOS REALES</strong>
+          Cero emuladores de escritorio: pruebas grabadas sobre iOS, iPadOS y Android reales con lectores de voz nativos.
+        </div>
+        <div class="metric-tile">
+          <strong>CÓDIGO EXACTO + MP4 + RE-TEST</strong>
+          Fragmentos listos para Liquid, PrestaShop, PHP o React, clips limpios de cada bloqueo y 1 revisión post-despliegue incluida.
+        </div>
+        <div class="metric-tile">
+          <strong>PREDICAR CON EL EJEMPLO: 0/100</strong>
+          Esta propia web arroja Score 0/100 fallos en nuestro escáner UNE-EN 301 549, Reflow +0 px al 200%, 0 cookies y 0 trackers.
         </div>
       </div>
     </div>
@@ -905,146 +1253,205 @@
 
   <main id="contenido-principal" class="wrap" tabindex="-1">
 
-    <!-- SECCIÓN A: MARCO LEGAL Y TÉCNICO -->
+    <!-- SECCIÓN 01: MARCO LEGAL + INSPECTOR INTERACTIVO CON AUDIO REAL -->
     <section class="sec" id="marco-legal" aria-labelledby="h-marco-legal">
       <div class="sec-head">
-        <p class="sec-tag">01 · Marco normativo y fallo de herramientas automáticas</p>
-        <h2 id="h-marco-legal">Ley 11/2023 y UNE-EN 301 549: por qué Lighthouse y los overlays dejan vendido al comercio</h2>
+        <p class="sec-tag">01 · Marco normativo y límite técnico del software automático</p>
+        <h2 id="h-marco-legal">Ley 11/2023 y UNE-EN 301 549: por qué Lighthouse y los widgets overlay no blindan una tienda</h2>
       </div>
 
       <div class="legal-banner" role="region" aria-label="Exigencia legal en España desde el 28 de junio de 2025">
-        <h3>Obligación vigente desde el 28 de junio de 2025 (Título I · Ley 11/2023, de 8 de mayo)</h3>
+        <h3>Exigible en España desde el 28 de junio de 2025 (Título I · Ley 11/2023, de 8 de mayo)</h3>
         <p>
-          Cualquier comercio electrónico o servicio digital que opere en España y supere el umbral de microempresa (<strong>más de 10 empleados</strong> o <strong>más de 2 M€ de facturación anual</strong>) está obligado a cumplir la norma técnica <strong>UNE-EN 301 549</strong>: <strong>Capítulo 9</strong> en web móvil y <strong>Capítulo 11</strong> en aplicaciones nativas iOS y Android.
+          Todo comercio electrónico o servicio digital en España que supere el umbral de microempresa (<strong>más de 10 empleados</strong> o <strong>más de 2 M€ de facturación anual</strong>) está obligado a cumplir la norma europea <strong>UNE-EN 301 549</strong>: <strong>Capítulo 9</strong> en web móvil y <strong>Capítulo 11</strong> en aplicaciones nativas iOS y Android.
         </p>
         <p>
-          El régimen sancionador del <strong>Artículo 30 de la Ley 11/2023</strong> remite al <strong>Real Decreto Legislativo 1/2013</strong>, tipificando las infracciones graves que impiden el acceso o la compra autónoma con multas de <strong>30.001 € a 90.000 €</strong>.
+          El régimen sancionador del <strong>Artículo 30 de la Ley 11/2023</strong> aplica el <strong>Real Decreto Legislativo 1/2013</strong>, con multas en infracciones graves de <strong>30.001 € a 90.000 €</strong> cuando barreras técnicas impiden comprar con autonomía.
         </p>
       </div>
 
       <div class="grid-2">
         <article class="card card-white">
-          <h3>Por qué un 95/100 en Lighthouse no evita bloqueos ni sanciones</h3>
+          <h3>Por qué Lighthouse solo ve ~30% del problema</h3>
           <p>
-            Los analizadores estáticos como Google Lighthouse cubren aproximadamente un <strong>30% de los criterios reales</strong>. Evalúan el HTML inicial en reposo, sin interactuar con el estado vivo de una tienda móvil:
+            Un test sintético lee el HTML estático de aterrizaje en pocos segundos, pero jamás ejecuta la compra real en un teléfono:
           </p>
           <ul class="list-clean">
-            <li><strong>No abren cajones dinámicos:</strong> ignoran el carrito lateral AJAX, los selectores de talla desplegados tras clic y los modales de envío que atrapan el foco.</li>
-            <li><strong>No prueban lectores de pantalla reales:</strong> no comprueban si <code>VoiceOver</code> o <code>TalkBack</code> anuncian las unidades añadidas o dejan botones mudos tras actualizar el DOM.</li>
-            <li><strong>No levantan el teclado virtual:</strong> no ven cuándo el teclado de iOS o Android más una barra flotante tapan por completo el botón de finalizar compra.</li>
+            <li><strong>No despliega estados vivos:</strong> puntúa 95/100 sin abrir el cajón lateral AJAX del carrito, sin pulsar tallas agotadas y sin disparar errores de formulario.</li>
+            <li><strong>No escucha lectores nativos:</strong> ignora si <code>VoiceOver</code> (iOS) o <code>TalkBack</code> (Android) se quedan atrapados detrás de un modal o leen botones vacíos.</li>
+            <li><strong>No combina teclado virtual + barras fijas:</strong> no detecta cuándo el teclado en pantalla tapa por completo el botón de pagar.</li>
           </ul>
         </article>
 
         <article class="card card-white">
-          <h3>Por qué los widgets flotantes tipo overlay no sirven como defensa</h3>
+          <h3>Por qué los widgets overlay han sido desaconsejados en Europa</h3>
           <p>
-            Los botones superpuestos de terceros (como Equal&#8288;Web, Accessi&#8288;Be o User&#8288;Way), ya desaconsejados públicamente por la <strong>Comisión Europea</strong> y el <strong>Foro Europeo de la Discapacidad (EDF)</strong>, fallan en cuatro puntos críticos de e-commerce:
+            Los parches flotantes de terceros (Equal&#8288;Web, Accessi&#8288;Be, User&#8288;Way), desaconsejados por la <strong>Comisión Europea</strong> y el <strong>Foro Europeo de la Discapacidad (EDF)</strong>, dejan intacta la raíz técnica:
           </p>
           <ul class="list-clean">
-            <li><strong>No reparan el DOM del carrito:</strong> no reescriben la lógica interna de plantillas Shopify, PrestaShop o React cuando cambian variantes o precios.</li>
-            <li><strong>No eliminan <code>user-scalable=no</code>:</strong> el pellizco táctil nativo del navegador móvil sigue bloqueado (incumpliendo <code>Cl. 9.1.4.4</code>).</li>
-            <li><strong>Mueren al entrar al pago:</strong> por seguridad bancaria (CSP / PCI-DSS), ningún script externo puede ejecutarse dentro de pasarelas <strong>Redsys, Stripe, Bizum o PayPal</strong>.</li>
-            <li><strong>Son ciegos en apps nativas:</strong> no existen dentro de binarios iOS (<code>.ipa</code>) ni Android (<code>.apk</code> / <code>.aab</code>) sujetos al Capítulo 11.</li>
+            <li><strong>No corrigen el DOM del carrito:</strong> no reescriben componentes React, plantillas Liquid ni temas PrestaShop cuando cambia una variante.</li>
+            <li><strong>No eliminan <code>user-scalable=no</code>:</strong> el zoom táctil nativo del navegador sigue bloqueado (incumpliendo <code>Cl. 9.1.4.4</code>).</li>
+            <li><strong>No entran en Redsys, Stripe ni Bizum:</strong> las políticas de seguridad bancaria (CSP / PCI-DSS) bloquean cualquier script externo en el pago.</li>
+            <li><strong>Son ciegos en apps nativas:</strong> no existen dentro de binarios iOS (<code>.ipa</code>) ni Android (<code>.apk</code>) regulados por el Capítulo 11.</li>
           </ul>
         </article>
       </div>
 
-      <!-- REPRESENTACIONES VISUALES CSS/SVG DE INGENIERÍA -->
-      <div class="lab-visual-grid">
-        <div class="dark-panel">
-          <h3>Inspección A · Falso verde en Lighthouse vs. Árbol VoiceOver / TalkBack</h3>
-          <p>Lo que un test sintético puntúa en verde frente a la lectura real del árbol nativo (<code>XCUITest</code> / <code>UiAutomator</code>) al intentar abrir la cesta:</p>
-          <div class="svg-frame">
-            <svg class="svg-diagram" viewBox="0 0 460 220" role="img" aria-labelledby="svg-vo-title svg-vo-desc">
-              <title id="svg-vo-title">Comparativa entre puntuación sintética Lighthouse y árbol real de VoiceOver</title>
-              <desc id="svg-vo-desc">A la izquierda Lighthouse muestra 96 sobre 100 en portada estática; a la derecha el inspector XCUITest sobre iPhone físico detecta que el botón de carrito no tiene etiqueta accesible y atrapa el foco fuera del cajón de pago.</desc>
-              <rect x="4" y="4" width="212" height="212" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-              <text x="18" y="28" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">SCAN ESTÁTICO (DOM INICIAL)</text>
-              <circle cx="54" cy="82" r="28" fill="#052e16" stroke="#22c55e" stroke-width="3"/>
-              <text x="54" y="88" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="18" font-weight="bold">96</text>
-              <text x="96" y="74" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">Falso positivo</text>
-              <text x="96" y="92" fill="#cbd5e1" font-family="sans-serif" font-size="11">Cajón cerrado</text>
-              <rect x="18" y="124" width="184" height="76" rx="6" fill="#020617" stroke="#1e293b"/>
-              <text x="28" y="144" fill="#cbd5e1" font-family="monospace" font-size="10">Sin clic en tallas</text>
-              <text x="28" y="164" fill="#cbd5e1" font-family="monospace" font-size="10">Sin lector de voz activo</text>
-              <text x="28" y="184" fill="#cbd5e1" font-family="monospace" font-size="10">Sin pasarela Redsys/Bizum</text>
+      <!-- INSPECTOR INTERACTIVO EN VIVO + AUDIO COMPARATIVO REAL -->
+      <div class="interactive-lab dark-zone" id="simulador" role="region" aria-labelledby="h-simulador">
+        <h3 id="h-simulador">Demostración interactiva · Qué aprueba un escáner frente a lo que ocurre en el móvil físico</h3>
+        <p>Conmuta entre las tres lecturas de una misma tienda real anonimizada y escucha la diferencia real en lector de pantalla:</p>
 
-              <rect x="244" y="4" width="212" height="212" rx="8" fill="#1e1b2e" stroke="#ef4444" stroke-width="1.5"/>
-              <text x="258" y="28" fill="#fca5a5" font-family="monospace" font-size="11" font-weight="bold">HARDWARE REAL (VOICEOVER)</text>
-              <rect x="258" y="44" width="184" height="46" rx="5" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
-              <text x="268" y="63" fill="#fecaca" font-family="monospace" font-size="10.5" font-weight="bold">a.cart-icon [FOCUSED]</text>
-              <text x="268" y="80" fill="#ffffff" font-family="monospace" font-size="10.5">Voz: "Enlace" (mudo)</text>
-              <rect x="258" y="100" width="184" height="46" rx="5" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
-              <text x="268" y="119" fill="#fecaca" font-family="monospace" font-size="10.5" font-weight="bold">div.size-pill (sin rol)</text>
-              <text x="268" y="136" fill="#ffffff" font-family="monospace" font-size="10.5">No alcanzable por gestos</text>
-              <rect x="258" y="156" width="184" height="44" rx="5" fill="#020617" stroke="#dc2626"/>
-              <text x="268" y="175" fill="#fca5a5" font-family="monospace" font-size="10" font-weight="bold">BLOQUEO CL. 9.4.1.2</text>
-              <text x="268" y="191" fill="#e2e8f0" font-family="monospace" font-size="10">Compra a ciegas imposible</text>
-            </svg>
-          </div>
-          <div class="trace-log">
-            <div><span class="trace-bad">[FALLO DOM]</span> <code>&lt;a href="#" class="cart-toggle"&gt;&lt;svg&gt;&lt;/svg&gt;&lt;/a&gt;</code></div>
-            <div><span class="trace-ok">[PARCHE QA]</span> <code>&lt;button aria-label="Abrir cesta (2 artículos)" aria-expanded="false"&gt;</code></div>
+        <div class="tab-row" role="tablist" aria-label="Modos de inspección comparativa">
+          <button type="button" class="tab-btn" role="tab" id="tab-vo" aria-selected="true" aria-controls="panel-vo">
+            1. Árbol VoiceOver + Audio real (Cl. 9.4.1.2)
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-reflow" aria-selected="false" aria-controls="panel-reflow">
+            2. Colapso iPhone SE al 200% (Cl. 9.1.4.10)
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-lh" aria-selected="false" aria-controls="panel-lh">
+            3. Falso positivo Lighthouse (96/100)
+          </button>
+        </div>
+
+        <!-- PANEL 1: VOICEOVER + AUDIO STUDIO -->
+        <div id="panel-vo" role="tabpanel" aria-labelledby="tab-vo">
+          <div class="sim-split">
+            <div class="svg-frame">
+              <svg class="svg-diagram" viewBox="0 0 460 220" role="img" aria-labelledby="svg-vo-t svg-vo-d">
+                <title id="svg-vo-t">Comparativa entre puntuación estática 96 sobre 100 y bloqueo real en VoiceOver</title>
+                <desc id="svg-vo-d">Mientras el análisis inicial marca 96 en verde con el cajón cerrado, en iPhone físico con VoiceOver el enlace del carrito se anuncia solo como Enlace sin acción y las tallas en etiquetas div no reciben foco táctil.</desc>
+                <rect x="4" y="4" width="212" height="212" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                <text x="18" y="28" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="bold">DOM INICIAL (SIN CLIC)</text>
+                <circle cx="54" cy="82" r="28" fill="#052e16" stroke="#22c55e" stroke-width="3"/>
+                <text x="54" y="88" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="18" font-weight="bold">96</text>
+                <text x="96" y="74" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">Falso verde</text>
+                <text x="96" y="92" fill="#cbd5e1" font-family="sans-serif" font-size="11">Cesta sin abrir</text>
+                <rect x="18" y="124" width="184" height="76" rx="6" fill="#020617" stroke="#1e293b"/>
+                <text x="28" y="144" fill="#cbd5e1" font-family="monospace" font-size="10">0 clics en variantes</text>
+                <text x="28" y="164" fill="#cbd5e1" font-family="monospace" font-size="10">0 pruebas con voz real</text>
+                <text x="28" y="184" fill="#cbd5e1" font-family="monospace" font-size="10">0 saltos a Redsys/Bizum</text>
+
+                <rect x="244" y="4" width="212" height="212" rx="8" fill="#1a1224" stroke="#ef4444" stroke-width="1.5"/>
+                <text x="258" y="28" fill="#fca5a5" font-family="monospace" font-size="11" font-weight="bold">iPHONE FÍSICO (VOICEOVER)</text>
+                <rect x="258" y="44" width="184" height="46" rx="5" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+                <text x="268" y="63" fill="#fecaca" font-family="monospace" font-size="10.5" font-weight="bold">a.cart-icon [FOCO ACTIVO]</text>
+                <text x="268" y="80" fill="#ffffff" font-family="monospace" font-size="10.5">Voz: "Enlace" (mudo)</text>
+                <rect x="258" y="100" width="184" height="46" rx="5" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+                <text x="268" y="119" fill="#fecaca" font-family="monospace" font-size="10.5" font-weight="bold">div.size-pill (sin rol)</text>
+                <text x="268" y="136" fill="#ffffff" font-family="monospace" font-size="10.5">Inalcanzable por swipe</text>
+                <rect x="258" y="156" width="184" height="44" rx="5" fill="#020617" stroke="#dc2626"/>
+                <text x="268" y="175" fill="#fca5a5" font-family="monospace" font-size="10" font-weight="bold">INCUMPLE CL. 9.4.1.2</text>
+                <text x="268" y="191" fill="#e2e8f0" font-family="monospace" font-size="10">Abandono forzado en cesta</text>
+              </svg>
+            </div>
+
+            <div class="trace-box">
+              <h4>Qué escucha realmente un comprador ciego</h4>
+              <p>Pulsa para oír la síntesis vocal antes y después de aplicar el parche en plantilla:</p>
+              <div class="audio-studio-box">
+                <audio id="vo-demo-audio" preload="none" src="assets/demo-lector-voz.mp3"></audio>
+                <button type="button" id="play-vo-btn" class="btn btn-primary">
+                  Escuchar comparativa VoiceOver (17 s)
+                </button>
+                <div class="audio-transcript">
+                  <strong>Transcripción:</strong> <em>Sin auditar:</em> «Enlace. Enlace. Botón sin etiqueta.» · <em>Remediada:</em> «Abrir cesta de compra, dos artículos, subtotal 64 euros, botón desplegable.»
+                </div>
+              </div>
+              <div class="trace-log">
+                <div><span class="trace-bad">[- ANTES]</span> <code>&lt;a href="#" class="cart-icon"&gt;&lt;svg&gt;&lt;/svg&gt;&lt;/a&gt;</code></div>
+                <div><span class="trace-ok">[+ PARCHE]</span> <code>&lt;button aria-label="Abrir cesta (2 artículos)" aria-expanded="false"&gt;</code></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="dark-panel">
-          <h3>Inspección B · Oclusión y Reflow al 200% en iPhone SE (375 × 667 pt)</h3>
-          <p>Al activar letra grande del sistema (<code>Cl. 9.1.4.4</code> y <code>9.1.4.10</code>), las barras fijas y burbujas flotantes devoran la zona útil de pago:</p>
-          <div class="svg-frame">
-            <svg class="svg-diagram" viewBox="0 0 460 220" role="img" aria-labelledby="svg-reflow-title svg-reflow-desc">
-              <title id="svg-reflow-title">Esquema de oclusión en pantalla de iPhone SE con texto al 200 por ciento</title>
-              <desc id="svg-reflow-desc">Representación de viewport de 375 por 667 puntos donde una cabecera sticky de 96 píxeles, una burbuja de chat y una barra fija inferior de 210 píxeles bloquean el 46 por ciento de la pantalla, ocultando la casilla de condiciones y cortando el botón de pago.</desc>
-              <rect x="14" y="8" width="164" height="204" rx="14" fill="#020617" stroke="#64748b" stroke-width="2"/>
-              <rect x="22" y="20" width="148" height="36" rx="4" fill="#450a0a" stroke="#ef4444"/>
-              <text x="96" y="42" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="10" font-weight="bold">HEADER STICKY (96px)</text>
+        <!-- PANEL 2: REFLOW 200% IPHONE SE -->
+        <div id="panel-reflow" role="tabpanel" aria-labelledby="tab-reflow" hidden>
+          <div class="sim-split">
+            <div class="svg-frame">
+              <svg class="svg-diagram" viewBox="0 0 460 220" role="img" aria-labelledby="svg-rf-t svg-rf-d">
+                <title id="svg-rf-t">Oclusión del 46 por ciento en pantalla de iPhone SE con texto al 200 por ciento</title>
+                <desc id="svg-rf-d">En un viewport de 375 por 667 puntos con texto al 200 por ciento, una cabecera fija de 96 píxeles y una barra inferior con chat de 210 píxeles bloquean el 46 por ciento de la altura útil y cortan el botón de pago.</desc>
+                <rect x="14" y="8" width="164" height="204" rx="14" fill="#020617" stroke="#64748b" stroke-width="2"/>
+                <rect x="22" y="20" width="148" height="36" rx="4" fill="#450a0a" stroke="#ef4444"/>
+                <text x="96" y="42" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="10" font-weight="bold">HEADER STICKY (96px)</text>
 
-              <rect x="22" y="60" width="148" height="72" rx="4" fill="#0f172a" stroke="#334155"/>
-              <text x="30" y="79" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">Total: 148,90 €</text>
-              <text x="30" y="98" fill="#94a3b8" font-family="sans-serif" font-size="10.5">Acepto condicio... [cortado]</text>
-              <rect x="30" y="108" width="156" height="20" rx="3" fill="#1e293b" stroke="#ef4444" stroke-dasharray="3,2"/>
-              <text x="36" y="122" fill="#fca5a5" font-family="monospace" font-size="9.5">Desborde +64px &gt;&gt;</text>
+                <rect x="22" y="60" width="148" height="72" rx="4" fill="#0f172a" stroke="#334155"/>
+                <text x="30" y="79" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">Total: 148,90 €</text>
+                <text x="30" y="98" fill="#94a3b8" font-family="sans-serif" font-size="10.5">Acepto condicio... [corte]</text>
+                <rect x="30" y="108" width="156" height="20" rx="3" fill="#1e293b" stroke="#ef4444" stroke-dasharray="3,2"/>
+                <text x="36" y="122" fill="#fca5a5" font-family="monospace" font-size="9.5">Desborde +64px &gt;&gt;</text>
 
-              <rect x="22" y="136" width="148" height="66" rx="4" fill="#450a0a" stroke="#ef4444"/>
-              <text x="96" y="162" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="10" font-weight="bold">BARRA FIJA + CHAT</text>
-              <text x="96" y="180" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5">Tapa casilla legal (210px)</text>
+                <rect x="22" y="136" width="148" height="66" rx="4" fill="#450a0a" stroke="#ef4444"/>
+                <text x="96" y="162" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="10" font-weight="bold">BARRA FIJA + CHAT</text>
+                <text x="96" y="180" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5">Tapa casilla legal (210px)</text>
 
-              <rect x="198" y="12" width="248" height="196" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-              <text x="212" y="36" fill="#93c5fd" font-family="monospace" font-size="11" font-weight="bold">TELEMETRÍA VIEWPORT 375×667</text>
-              <text x="212" y="64" fill="#fca5a5" font-family="monospace" font-size="11">Oclusión fija: 46.0% (&gt;35%)</text>
-              <text x="212" y="88" fill="#fca5a5" font-family="monospace" font-size="11">Desborde horiz.: +64 px</text>
-              <text x="212" y="112" fill="#fca5a5" font-family="monospace" font-size="11">Botón "Pagar": inaccesible</text>
-              <line x1="212" y1="128" x2="430" y2="128" stroke="#334155"/>
-              <text x="212" y="150" fill="#86efac" font-family="monospace" font-size="10.5" font-weight="bold">OBJETIVO REMEDIACIÓN:</text>
-              <text x="212" y="170" fill="#e2e8f0" font-family="monospace" font-size="10">Barras estáticas en móvil</text>
-              <text x="212" y="188" fill="#e2e8f0" font-family="monospace" font-size="10">Desborde +0px a 200% real</text>
-            </svg>
+                <rect x="198" y="12" width="248" height="196" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                <text x="212" y="36" fill="#93c5fd" font-family="monospace" font-size="11" font-weight="bold">MEDICIÓN iPHONE SE (375×667)</text>
+                <text x="212" y="64" fill="#fca5a5" font-family="monospace" font-size="11">Oclusión fija: 46.0% (&gt;35%)</text>
+                <text x="212" y="88" fill="#fca5a5" font-family="monospace" font-size="11">Desborde horiz.: +64 px</text>
+                <text x="212" y="112" fill="#fca5a5" font-family="monospace" font-size="11">Checkbox legal: oculto</text>
+                <line x1="212" y1="128" x2="430" y2="128" stroke="#334155"/>
+                <text x="212" y="150" fill="#86efac" font-family="monospace" font-size="10.5" font-weight="bold">TRAS PARCHE CSS:</text>
+                <text x="212" y="170" fill="#e2e8f0" font-family="monospace" font-size="10">Oclusión fija: 0.0%</text>
+                <text x="212" y="188" fill="#e2e8f0" font-family="monospace" font-size="10">Desborde horiz.: +0 px</text>
+              </svg>
+            </div>
+
+            <div class="trace-box">
+              <h4>Por qué se pierden ventas de mayores de 55 años</h4>
+              <p>Muchos compradores llevan activada la fuente ampliada en ajustes de iOS o Android. En un iPhone SE las barras fijas aplastan el formulario de pago:</p>
+              <div class="trace-log">
+                <div><span class="trace-bad">[- FALLO]</span> Cabecera <code>position: fixed</code> + chat flotante + <code>user-scalable=no</code>.</div>
+                <div><span class="trace-ok">[+ PARCHE]</span> <code>@media (max-height: 700px) { .sticky-bar { position: static; } }</code></div>
+              </div>
+            </div>
           </div>
-          <div class="trace-log">
-            <div><span class="trace-bad">[CAUSA]</span> Cabecera <code>position: fixed</code> + widget chat + <code>overflow: hidden</code>.</div>
-            <div><span class="trace-ok">[PARCHE QA]</span> <code>position: static</code> bajo <code>700px</code> de alto y flujo vertical libre.</div>
+        </div>
+
+        <!-- PANEL 3: FALSO VERDE LIGHTHOUSE -->
+        <div id="panel-lh" role="tabpanel" aria-labelledby="tab-lh" hidden>
+          <div class="trace-box">
+            <h4>Qué comprueba Lighthouse y qué deja completamente a oscuras</h4>
+            <p>
+              Lighthouse verifica contraste básico y etiquetas presentes en el primer renderizado de escritorio, pero <strong>no rellena direcciones de envío, no introduce cupones inválidos, no comprueba rotación obligatoria en iPad (<code>Cl. 9.1.3.4</code>) ni entra en el iframe bancario de Redsys o Bizum</strong>. Por eso tiendas con 96/100 reciben reclamaciones en Consumo o pierden pedidos móviles cada semana.
+            </p>
+            <div class="trace-log">
+              <div><span class="trace-bad">[LÍMITE AUTOMÁTICO]</span> Cobertura estática aproximada: 28% a 32% de la norma UNE-EN 301 549.</div>
+              <div><span class="trace-ok">[COBERTURA FÍSICA]</span> Capítulos 9 y 11 completos sobre iOS, iPadOS y Android reales con vídeo MP4 por hallazgo.</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN B: BANCO FÍSICO REAL EN MESA -->
+    <!-- SECCIÓN 02: BANCO FÍSICO REAL EN MESA -->
     <section class="sec" id="banco-fisico" aria-labelledby="h-banco-fisico">
       <div class="sec-head">
-        <p class="sec-tag">02 · Instrumentación de hardware propio</p>
-        <h2 id="h-banco-fisico">Banco físico real en mesa (cero emuladores de navegador)</h2>
+        <p class="sec-tag">02 · Instrumentación propia en España (cero simuladores)</p>
+        <h2 id="h-banco-fisico">Banco físico real en mesa: los cuatro terminales donde probamos cada tienda</h2>
       </div>
-      <p>
-        Cada tienda o aplicación se audita conectando por cable cuatro dispositivos físicos representativos de las condiciones reales de bolsillo, pantalla compacta, tableta y lectores de voz nativos en España:
-      </p>
+
+      <figure class="bench-figure">
+        <img
+          class="bench-img"
+          src="assets/hero-workbench.webp"
+          width="1440"
+          height="810"
+          alt="Mesa técnica con los cuatro dispositivos físicos conectados a concentrador USB-C de aluminio: iPhone SE, iPhone 15 Pro Max, iPad en soporte horizontal y Samsung Galaxy S23 Ultra">
+        <figcaption class="bench-caption">
+          <strong>ESTACIÓN FÍSICA DE AUDITORÍA:</strong> conexión directa por cable USB para captura limpia de vídeo H.264 sin banners y lectura en vivo del árbol nativo mediante <code>XCUITest</code> (Apple) y <code>UiAutomator</code> (Android).
+        </figcaption>
+      </figure>
 
       <div class="grid-4">
         <article class="device-card">
           <div>
-            <span class="device-meta">iOS COMPACTO · 375 × 667 pt</span>
-            <h3>1. iPhone SE (3ª Generación)</h3>
+            <span class="device-meta">1 · iOS COMPACTO · 375 × 667 pt</span>
+            <h3>iPhone SE (3ª Generación)</h3>
             <p>
-              Terminal límite para poner a prueba el <strong>Reflow y el escalado de texto al 200%</strong>. Destapa al instante solapes de barras fijas, precios cortados, modales imposibles de cerrar e inspección directa de <code>VoiceOver</code> instrumentada vía <code>XCUITest</code>.
+              Prueba límite de <strong>Reflow y escalado de texto al 200%</strong>. Caza al instante solapes de barras fijas, importes mutilados por <code>overflow: hidden</code>, bloqueo de zoom e inspección de <code>VoiceOver</code> vía <code>XCUITest</code>.
             </p>
           </div>
           <div class="clause-row">UNE-EN 301 549 · Cl. 9.1.4.4 · Cl. 9.1.4.10 · XCUITest</div>
@@ -1052,21 +1459,21 @@
 
         <article class="device-card">
           <div>
-            <span class="device-meta">iOS GRAN FORMATO · SAFARI + IPA</span>
-            <h3>2. iPhone 15 Pro Max</h3>
+            <span class="device-meta">2 · iOS FLAGSHIP · SAFARI + IPA</span>
+            <h3>iPhone 15 Pro Max</h3>
             <p>
-              Recorrido completo de compra a ciegas con <strong><code>VoiceOver</code> real y gestos táctiles</strong>. Verificación de modales dinámicos, cajones laterales de carrito, anuncios de estado reactivos (<code>aria-live</code>) y respeto de áreas seguras en Safari iOS y apps nativas IPA.
+              Navegación completa a ciegas con <strong><code>VoiceOver</code> real</strong>, modales dinámicos, cajones laterales de carrito, anuncios reactivos de unidades y respeto de áreas seguras en Safari iOS y paquetes nativos IPA.
             </p>
           </div>
-          <div class="clause-row">UNE-EN 301 549 · Cl. 9.4.1.2 · Cl. 11.4.1.2 · Dynamic Island / Safe Area</div>
+          <div class="clause-row">UNE-EN 301 549 · Cl. 9.4.1.2 · Cl. 11.4.1.2 · Safe Areas</div>
         </article>
 
         <article class="device-card">
           <div>
-            <span class="device-meta">iPadOS · ORIENTACIÓN + TECLADO</span>
-            <h3>3. iPad (10ª Generación)</h3>
+            <span class="device-meta">3 · iPadOS · ORIENTACIÓN + FOCO</span>
+            <h3>iPad (10ª Generación)</h3>
             <p>
-              Comprobación obligatoria de <strong>rotación vertical y horizontal sin bloqueo de vista</strong> (frecuente en apps nativas y checkouts a medida) y auditoría del orden de tabulación, visibilidad del foco externo y trampas de teclado.
+              Verificación de <strong>rotación vertical y horizontal obligatoria</strong> sin bloqueo de orientación y recorrido completo con navegación por foco externo para detectar trampas de tabulación en menús y pasarelas.
             </p>
           </div>
           <div class="clause-row">UNE-EN 301 549 · Cl. 9.1.3.4 · Cl. 11.1.3.4 · Cl. 9.2.4.7</div>
@@ -1074,224 +1481,301 @@
 
         <article class="device-card">
           <div>
-            <span class="device-meta">ANDROID · PERFIL QA AISLADO</span>
-            <h3>4. Samsung Galaxy S23 Ultra</h3>
+            <span class="device-meta">4 · ANDROID · PERFIL QA AISLADO</span>
+            <h3>Samsung Galaxy S23 Ultra</h3>
             <p>
-              Inspección del árbol nativo Android con <strong><code>TalkBack</code> real</strong> en entorno limpio sin interferencias, escalado de fuente del sistema Android al 200% y medición exacta de áreas táctiles mínimas (<code>24 × 24 px</code> legales / <code>44 pt</code> recomendados) vía <code>UiAutomator</code>.
+              Inspección del árbol nativo Android con <strong><code>TalkBack</code> real</strong> en perfil aislado limpio, fuente nativa Android al 200% y medición exacta de áreas táctiles mínimas (<code>24 × 24 px</code> legales / <code>44 pt</code> recomendados) vía <code>UiAutomator</code>.
             </p>
           </div>
-          <div class="clause-row">UNE-EN 301 549 · Cl. 11.7 · WCAG 2.2 (2.5.8) · UiAutomator</div>
+          <div class="clause-row">UNE-EN 301 549 · Cl. 11.7 · WCAG 2.2 · 2.5.8 · UiAutomator</div>
         </article>
       </div>
     </section>
 
-    <!-- SECCIÓN CASOS REALES ANONIMIZADOS -->
+    <!-- SECCIÓN 03: CASOS REALES ANONIMIZADOS CON FOTOGRAFÍA MACRO -->
     <section class="sec" id="casos" aria-labelledby="h-casos">
       <div class="sec-head">
-        <p class="sec-tag">03 · Hallazgos habituales en producción (100% confidenciales)</p>
-        <h2 id="h-casos">Bloqueos reales de venta cazados en móvil físico que los tests automáticos pasaron por alto</h2>
+        <p class="sec-tag">03 · Evidencia anónima de producción (confidencialidad total)</p>
+        <h2 id="h-casos">Tres bloqueos reales de compra detectados en mesa que el test automático ignoró</h2>
       </div>
       <p>
-        Por confidencialidad estricta nunca publico nombres de marcas ni clientes auditados. Estos tres patrones proceden de inspecciones reales recientes:
+        Jamás publico marcas ni dominios de clientes auditados. Estos tres casos anonimizados reflejan lo que entregamos resuelto en código:
       </p>
 
       <div class="grid-3">
         <article class="case-card">
-          <span class="case-label">Caso real anonimizado · Checkout Moda Shopify</span>
-          <h3>Cajón de carrito mudo pese a marcar 96/100 en Lighthouse</h3>
-          <p>
-            En <strong>iPhone 15 Pro Max con VoiceOver</strong>, el icono superior de bolsa y las píldoras de talla carecían de nombre accesible y estado <code>aria-expanded</code>. El lector solo pronunciaba <em>«Enlace»</em> y dejaba el foco atrapado detrás del cajón lateral al intentar pagar.
-          </p>
-          <div class="case-fix">
-            <strong>Entrega técnica:</strong> fragmento listo en <code>snippets/cart-drawer.liquid</code> con <code>&lt;button&gt;</code> semántico, contador vivo y retorno limpio de foco (<code>Cl. 9.4.1.2</code>).
+          <img
+            class="case-photo"
+            src="assets/case-voiceover.webp"
+            width="1120"
+            height="630"
+            decoding="async"
+            alt="Detalle macro de iPhone sobre soporte de aluminio negro mostrando el recuadro luminoso de foco VoiceOver sobre el icono superior de bolsa de compra">
+          <div class="case-body">
+            <div>
+              <span class="case-label">Caso real anonimizado · Checkout Moda Shopify</span>
+              <h3>Bolsa de carrito muda pese a marcar 96/100 en Lighthouse</h3>
+              <p>
+                En <strong>iPhone 15 Pro Max con VoiceOver</strong>, el botón del cajón lateral y los selectores de talla carecían de nombre accesible y estado <code>aria-expanded</code>. El comprador escuchaba solo <em>«Enlace»</em> sin poder elegir talla ni avanzar al pago.
+              </p>
+            </div>
+            <div class="case-fix">
+              <strong>Parche entregado:</strong> código exacto para <code>snippets/cart-drawer.liquid</code> con <code>&lt;button&gt;</code> semántico, contador vivo y gestión de foco (<code>Cl. 9.4.1.2</code>).
+            </div>
           </div>
         </article>
 
         <article class="case-card">
-          <span class="case-label">Caso real anonimizado · Ortopedia Online PrestaShop</span>
-          <h3>Widget overlay instalado pero pago bloqueado al 200% de letra</h3>
-          <p>
-            La tienda pagaba una cuota anual por un widget flotante, pero mantenía <code>user-scalable=no</code> en cabecera. En <strong>iPhone SE al 200%</strong>, la suma de barra superior fija, burbuja de WhatsApp y barra de total tapaba el 46% del alto e impedía aceptar condiciones antes de Redsys.
-          </p>
-          <div class="case-fix">
-            <strong>Entrega técnica:</strong> limpieza de viewport en <code>head.tpl</code> y regla CSS para pasar barras a <code>position: static</code> en pantallas compactas (<code>Cl. 9.1.4.4</code> y <code>9.1.4.10</code>).
+          <img
+            class="case-photo"
+            src="assets/case-reflow-se.webp"
+            width="1120"
+            height="630"
+            decoding="async"
+            alt="Fotografía técnica de un móvil compacto sobre cuadrícula milimetrada junto a un calibre metálico mostrando bloques tipográficos ampliados al 200 por ciento con botón de pago despejado">
+          <div class="case-body">
+            <div>
+              <span class="case-label">Caso real anonimizado · Ortopedia Online PrestaShop</span>
+              <h3>Overlay comercial activo pero pago tapado al 200% en iPhone SE</h3>
+              <p>
+                Pese a pagar un widget flotante anual, la plantilla bloqueaba el pellizco con <code>user-scalable=no</code> y tres elementos fijos tapaban el 46% de la pantalla en <strong>iPhone SE al 200%</strong>, ocultando la casilla previa a Redsys.
+              </p>
+            </div>
+            <div class="case-fix">
+              <strong>Parche entregado:</strong> corrección de viewport en <code>head.tpl</code> y desactivación de barras <code>sticky</code> en pantallas compactas (<code>Cl. 9.1.4.4</code> y <code>9.1.4.10</code>).
+            </div>
           </div>
         </article>
 
         <article class="case-card">
-          <span class="case-label">Caso real anonimizado · App Nativa Android Retail</span>
-          <h3>Botones de cantidad de 18 dp y precio truncado en Android</h3>
-          <p>
-            En <strong>Samsung Galaxy S23 Ultra (Perfil QA)</strong> con <code>TalkBack</code> y fuente del sistema al 200%, los selectores <code>+ / -</code> medían <code>18 × 18 dp</code> sin etiqueta vocal y el importe total desaparecía cortado por un contenedor rígido de una sola línea.
-          </p>
-          <div class="case-fix">
-            <strong>Entrega técnica:</strong> áreas táctiles subidas a <code>48 × 48 dp</code>, <code>contentDescription</code> dinámico y layout elástico verificado con <code>UiAutomator</code> (<code>Cl. 11.7</code> y <code>WCAG 2.5.8</code>).
+          <img
+            class="case-photo"
+            src="assets/case-android-talkback.webp"
+            width="1120"
+            height="630"
+            decoding="async"
+            alt="Primer plano de Samsung Galaxy S23 Ultra conectado por cable USB-C mostrando rejillas verdes de medición táctil sobre botones de más y menos">
+          <div class="case-body">
+            <div>
+              <span class="case-label">Caso real anonimizado · App Nativa Android Retail</span>
+              <h3>Áreas táctiles de 18 dp y subtotal cortado en TalkBack</h3>
+              <p>
+                En <strong>Samsung Galaxy S23 Ultra (Perfil QA)</strong> con fuente del sistema al 200%, los botones de unidades medían <code>18 × 18 dp</code> sin etiqueta vocal y el precio total quedaba truncado en una línea fija.
+              </p>
+            </div>
+            <div class="case-fix">
+              <strong>Parche entregado:</strong> dianas táctiles subidas a <code>48 × 48 dp</code>, <code>contentDescription</code> dinámico y contenedor flexible validado con <code>UiAutomator</code> (<code>Cl. 11.7</code> y <code>WCAG 2.5.8</code>).
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SECCIÓN C: DOS TARIFAS CERRADAS -->
+    <!-- SECCIÓN 04: VERIFICADOR INTERACTIVO DE OBLIGATORIEDAD Y ENCAJE -->
+    <section class="sec" aria-labelledby="h-verificador">
+      <div class="sec-head">
+        <p class="sec-tag">04 · Autodiagnóstico rápido (100% local en tu navegador, cero registro)</p>
+        <h2 id="h-verificador">Comprueba en dos clics tu obligación bajo la Ley 11/2023 y qué modalidad te corresponde</h2>
+      </div>
+
+      <div class="checker-box">
+        <fieldset class="checker-fieldset">
+          <legend class="checker-legend">1. ¿Quién es el titular o destinatario de la auditoría?</legend>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-profile="agency" aria-pressed="true">
+              Somos Estudio Web / Agencia (4 a 25 personas)
+            </button>
+            <button type="button" class="choice-btn" data-profile="pyme" aria-pressed="false">
+              Somos Pyme E-Commerce (+10 empleados o +2 M€)
+            </button>
+            <button type="button" class="choice-btn" data-profile="micro" aria-pressed="false">
+              Microempresa (&lt;10 empleados y &lt;2 M€)
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="checker-fieldset">
+          <legend class="checker-legend">2. ¿En qué estado técnico se encuentra la tienda o app?</legend>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" data-state="overlay" aria-pressed="true">
+              Tiene widget overlay o solo pasó Lighthouse
+            </button>
+            <button type="button" class="choice-btn" data-state="launch" aria-pressed="false">
+              A punto de salir a producción / rediseño
+            </button>
+            <button type="button" class="choice-btn" data-state="live" aria-pressed="false">
+              En producción sin auditar en móvil físico
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="checker-result" id="checker-output" aria-live="polite">
+          <h3 id="chk-title">Encaje recomendado: Marca Blanca para Estudio Web (750 € + IVA · 4 días hábiles)</h3>
+          <p id="chk-body">
+            Si vuestro cliente supera 10 empleados o 2 M€ de facturación, el widget overlay o una nota alta en Lighthouse no le cubren frente al Art. 30 de la Ley 11/2023 (multas de 30.001 € a 90.000 €). Recibís el informe editable y PDF 100% sin logotipo de MolinaQA, con parches exactos para vuestro stack y vídeos MP4, listo para facturar a vuestro cliente entre 1.800 € y 3.000 € + IVA.
+          </p>
+          <a id="chk-cta" class="btn btn-primary" href="#tarifas">
+            Ver condiciones de Marca Blanca y clip gratuito de 15 s
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: DOS TARIFAS CERRADAS -->
     <section class="sec" id="tarifas" aria-labelledby="h-tarifas">
       <div class="sec-head">
-        <p class="sec-tag">04 · Precios públicos y cerrados (sin igualas mensuales obligatorias)</p>
-        <h2 id="h-tarifas">Dos modalidades de trabajo adaptadas a estudio web o a pyme e-commerce</h2>
+        <p class="sec-tag">05 · Tarifas cerradas y públicas (sin igualas mensuales obligatorias)</p>
+        <h2 id="h-tarifas">Dos líneas de trabajo diseñadas para estudio técnico o para pyme</h2>
       </div>
 
       <div class="grid-2">
-        <!-- TARIFA 1: MARCA BLANCA ESTUDIOS WEB -->
+        <!-- MARCA BLANCA ESTUDIOS WEB -->
         <article class="pricing-card pricing-card-agency">
           <div>
             <div class="audience-badge">Opción A · Estudios Web y Agencias Pequeñas (4 a 25 personas)</div>
-            <h3>Auditoría en Marca Blanca lista para revender a vuestro cliente</h3>
+            <h3>Marca Blanca para Estudios Web y Desarrollo</h3>
             <div class="price-line">
               <strong class="price-amount">750 €</strong>
               <span class="price-vat">+ IVA · Entrega en 4 días hábiles</span>
             </div>
             <p>
-              Pensada para estudios de <strong>Shopify, PrestaShop, WooCommerce, desarrollo a medida y apps Flutter o React Native</strong> que necesitan cubrir la Ley 11/2023 con rigor real sin desviar a sus propios desarrolladores ni comprar un parque móvil.
+              Para estudios de <strong>Shopify, PrestaShop, WooCommerce, desarrollo a medida y apps Flutter o React Native</strong> que necesitan entregar conformidad UNE-EN 301 549 real sin quemar horas senior ni mantener laboratorio propio.
             </p>
             <ul class="list-clean">
-              <li><strong>100% sin logotipo ni rastro de MolinaQA:</strong> entregable en formato editable y PDF limpio para poner la portada de vuestro estudio (reventa habitual al cliente final: <strong>1.800 € a 3.000 € + IVA</strong>).</li>
-              <li><strong>Fragmentos de código exactos para vuestro stack:</strong> soluciones listas para copiar en <code>Liquid</code>, <code>.tpl</code>, <code>PHP</code>, <code>React</code> o <code>ARIA</code>, apuntando al archivo y selector concretos.</li>
-              <li><strong>Evidencia en vídeo <code>.mp4</code> limpio:</strong> grabación real en móvil físico por cada bloqueo detectado, sin marcas ni banners.</li>
-              <li><strong>1 re-test incluido en hardware físico</strong> cuando despleguéis las correcciones en preproducción o producción.</li>
+              <li><strong>Informe editable y PDF 100% sin logotipo ni rastro de MolinaQA:</strong> preparado para entregar con la marca del estudio (reventa habitual al cliente final: <strong>1.800 € a 3.000 € + IVA</strong>).</li>
+              <li><strong>Fragmentos de código exactos para vuestro stack:</strong> parches directos en <code>Liquid</code>, <code>.tpl</code>, <code>PHP</code>, <code>React</code> o <code>ARIA</code> indicando archivo y selector.</li>
+              <li><strong>Vídeos <code>.mp4</code> limpios en móvil físico</strong> por cada bloqueo reproducido.</li>
+              <li><strong>1 re-test incluido</strong> sobre los cuatro terminales físicos tras desplegar cambios.</li>
             </ul>
 
             <div class="hook-box">
               <p>
-                <strong>Prueba previa sin coste para estudios:</strong> ¿Tenéis una tienda a punto de salir? Pasadme la URL y os grabo sin coste un clip de 15 segundos en iPhone o Samsung de una pantalla.
+                <strong>Prueba rápida sin compromiso:</strong> ¿Tenéis una tienda a punto de salir? Pasadme la URL y os grabo sin coste un clip de 15 segundos en iPhone o Samsung de una pantalla.
               </p>
             </div>
           </div>
 
           <div class="pricing-actions">
-            <a class="btn btn-primary" href="mailto:frankmolinaser@gmail.com?subject=Clip%2015s%20%2F%20Marca%20Blanca%20Estudio%20Web%20(750%E2%82%AC)&amp;body=Hola%20Javier%2C%0A%0ATe%20paso%20esta%20URL%20de%20nuestro%20estudio%20para%20ver%20un%20clip%20de%2015%20segundos%20en%20movil%20fisico%20y%20confirmar%20disponibilidad%20para%20Marca%20Blanca%20(750%20EUR%20%2B%20IVA)%3A%0A%0A-%20URL%3A%20%0A-%20Plataforma%3A%20%0A">
-              Pedir clip gratuito de 15 s o reservar Marca Blanca
+            <!-- EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es -->
+            <a class="btn btn-primary" href="mailto:frankmolinaser@gmail.com?subject=Clip%2015s%20%2F%20Marca%20Blanca%20Estudio%20Web%20(750%E2%82%AC)&amp;body=Hola%20Javier%2C%0A%0ATe%20paso%20esta%20URL%20de%20nuestro%20estudio%20para%20ver%20el%20clip%20gratuito%20de%2015%20segundos%20en%20movil%20fisico%20y%20valorar%20Marca%20Blanca%20(750%20EUR%20%2B%20IVA)%3A%0A%0A-%20URL%3A%20%0A-%20Stack%3A%20%0A">
+              Pedir clip gratuito de 15 s / Marca Blanca
             </a>
             <a class="btn btn-outline" href="muestra-marca-blanca.pdf">
-              Ver muestra de informe Marca Blanca (PDF)
+              Descargar muestra Marca Blanca (/muestra-marca-blanca.pdf)
             </a>
           </div>
         </article>
 
-        <!-- TARIFA 2: PYME E-COMMERCE -->
+        <!-- PYME E-COMMERCE -->
         <article class="pricing-card">
           <div>
-            <div class="audience-badge">Opción B · Pymes Españolas de Comercio Electrónico (+10 empleados o +2 M€)</div>
+            <div class="audience-badge">Opción B · Tiendas Online Españolas (+10 trabajadores o +2 M€)</div>
             <h3>Auditoría Quirúrgica de Embudo de Compra para Pymes</h3>
             <div class="price-line">
               <strong class="price-amount">890 €</strong>
               <span class="price-vat">+ IVA · Entrega en 5 días hábiles</span>
             </div>
             <p>
-              Diseñada para tiendas online españolas sin equipo QA interno (<strong>ortopedia y salud, alimentación y café, calzado, cosmética, recambios</strong>) que quieren cumplir la Ley 11/2023 y eliminar puntos donde se pierden pedidos móviles reales.
+              Para comercios electrónicos españoles sin equipo QA propio (<strong>ortopedia y salud, alimentación y café, calzado, cosmética, recambios</strong>) que quieren cumplir la Ley 11/2023 y asegurar que ningún cliente móvil abandone al pagar.
             </p>
             <ul class="list-clean">
-              <li><strong>Recorrido manual de punta a punta:</strong> buscador interno, filtros, elección de tallas o variantes, carrito, formulario de envío y salto a pasarela de pago (<strong>Redsys, Stripe, Bizum, PayPal</strong>).</li>
-              <li><strong>Vídeos <code>.mp4</code> cortos de cada bloqueo:</strong> veréis en pocos segundos qué le ocurre a un cliente real en iPhone y Samsung cuando usa voz o letra grande.</li>
-              <li><strong>Guía masticada para vuestro informático o agencia:</strong> tareas ordenadas por impacto legal y comercial, sin paja teórica de 120 páginas que nadie lee.</li>
-              <li><strong>1 comprobación posterior incluida</strong> tras aplicar los arreglos para respaldar técnicamente vuestra Declaración de Accesibilidad.</li>
+              <li><strong>Revisión manual de punta a punta:</strong> buscador, filtros, tallas o variantes, carrito, envío y pasarela de pago (<strong>Redsys, Stripe, Bizum, PayPal</strong>).</li>
+              <li><strong>Vídeos <code>.mp4</code> cortos de cada bloqueo:</strong> evidencia visual directa desde iPhone y Samsung para entender el fallo en segundos.</li>
+              <li><strong>Guía masticada para vuestro informático o agencia habitual:</strong> ordenada por prioridad legal e impacto en conversión.</li>
+              <li><strong>1 comprobación posterior incluida</strong> tras las correcciones para respaldar vuestra Declaración de Accesibilidad.</li>
             </ul>
           </div>
 
           <div class="pricing-actions">
-            <a class="btn btn-dark" href="mailto:frankmolinaser@gmail.com?subject=Auditoria%20Quirurgica%20Embudo%20Pyme%20(890%E2%82%AC)%20%C2%B7%20Ley%2011%2F2023&amp;body=Hola%20Javier%2C%0A%0AQueremos%20solicitar%20la%20Auditoria%20Quirurgica%20de%20Embudo%20de%20Compra%20(890%20EUR%20%2B%20IVA)%20para%20nuestra%20tienda%20online%3A%0A%0A-%20URL%20de%20la%20tienda%3A%20%0A-%20Sector%20y%20plataforma%3A%20%0A-%20Pasarelas%20de%20pago%3A%20%0A">
-              Solicitar auditoría de embudo para Pyme
+            <!-- EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es -->
+            <a class="btn btn-dark" href="mailto:frankmolinaser@gmail.com?subject=Auditoria%20Quirurgica%20Embudo%20Pyme%20(890%E2%82%AC)%20%C2%B7%20Ley%2011%2F2023&amp;body=Hola%20Javier%2C%0A%0AQueremos%20solicitar%20la%20Auditoria%20Quirurgica%20de%20Embudo%20de%20Compra%20(890%20EUR%20%2B%20IVA)%20para%20nuestra%20tienda%3A%0A%0A-%20URL%20de%20la%20tienda%3A%20%0A-%20Sector%3A%20%0A-%20Pasarelas%20de%20pago%3A%20%0A">
+              Solicitar auditoría de tienda Pyme
             </a>
             <a class="btn btn-outline" href="muestra-marca-blanca.pdf">
-              Consultar ejemplo técnico de entregable (PDF)
+              Ver muestra de entregable técnico (PDF)
             </a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- TABLA COMPARATIVA SINTÉTICA -->
+    <!-- SECCIÓN 06: TABLA COMPARATIVA Y PROCESO -->
     <section class="sec" aria-labelledby="h-comparativa">
       <div class="sec-head">
-        <p class="sec-tag">05 · Criterio de ingeniería frente a parches cosméticos</p>
-        <h2 id="h-comparativa">Diferencia técnica entre escaneo automático, widget overlay y laboratorio físico</h2>
+        <p class="sec-tag">06 · Comparativa técnica y flujo de entrega</p>
+        <h2 id="h-comparativa">Cobertura real frente a herramientas automáticas y proceso en 4 pasos</h2>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th scope="col">Punto crítico UNE-EN 301 549</th>
-              <th scope="col">Lighthouse / Test automático</th>
+              <th scope="col">Control UNE-EN 301 549</th>
+              <th scope="col">Lighthouse (~30% estático)</th>
               <th scope="col">Widget flotante (Overlay)</th>
-              <th scope="col">Laboratorio físico MolinaQA</th>
+              <th scope="col">Banco físico MolinaQA</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Carrito AJAX, tallas y modales</strong><br><code>Cl. 9.4.1.2 / 9.2.4.3</code></td>
-              <td>No abre estados dinámicos ni interactúa como comprador.</td>
-              <td>No repara botones sin etiqueta ni trampas de foco del tema.</td>
-              <td><strong>Verificado a mano</strong> con VoiceOver (iOS) y TalkBack (Android).</td>
+              <td><strong>Cajón de carrito y variantes</strong><br><code>Cl. 9.4.1.2 / 9.2.4.3</code></td>
+              <td>No abre cajones AJAX ni selecciona tallas.</td>
+              <td>No corrige botones mudos ni trampas de foco del DOM.</td>
+              <td><strong>Probado a mano</strong> con VoiceOver y TalkBack reales.</td>
             </tr>
             <tr>
-              <td><strong>Zoom táctil y Reflow 200%</strong><br><code>Cl. 9.1.4.4 / 9.1.4.10</code></td>
-              <td>No mide cuánta pantalla tapan las barras fijas ni el teclado móvil.</td>
-              <td>No quita <code>user-scalable=no</code> ni evita solapes de checkout.</td>
-              <td><strong>Medido en iPhone SE (375 pt)</strong> y fuente nativa Android al 200%.</td>
+              <td><strong>Pellizco táctil y texto 200%</strong><br><code>Cl. 9.1.4.4 / 9.1.4.10</code></td>
+              <td>No calcula cuánta pantalla tapan las barras fijas.</td>
+              <td>No elimina <code>user-scalable=no</code> de la plantilla.</td>
+              <td><strong>Medido en iPhone SE (375 pt)</strong> y Android 200%.</td>
             </tr>
             <tr>
-              <td><strong>Pasarelas Redsys, Stripe, Bizum</strong><br><code>Cl. 9.3.3.1 / 9.3.3.2</code></td>
-              <td>Se detiene en portada o ficha de producto pública.</td>
-              <td>Bloqueado por seguridad bancaria fuera del dominio de la tienda.</td>
-              <td><strong>Recorrido real</strong> hasta el formulario final y transición al TPV.</td>
+              <td><strong>Redsys, Stripe, Bizum, PayPal</strong><br><code>Cl. 9.3.3.1 / 9.3.3.2</code></td>
+              <td>No llega al checkout ni valida errores reales.</td>
+              <td>Bloqueado por seguridad bancaria en el TPV.</td>
+              <td><strong>Recorrido completo</strong> hasta la pasarela de pago.</td>
             </tr>
             <tr>
-              <td><strong>Apps nativas iOS y Android</strong><br><code>Capítulo 11 completo</code></td>
-              <td>Inaplicable (solo analiza documentos HTML web).</td>
+              <td><strong>Apps nativas iOS / Android</strong><br><code>Capítulo 11</code></td>
+              <td>Solo lee páginas web HTML.</td>
               <td>Inexistente en binarios IPA y APK.</td>
-              <td><strong>Inspección binaria real</strong> mediante <code>XCUITest</code> y <code>UiAutomator</code>.</td>
+              <td><strong>Inspección binaria</strong> con <code>XCUITest</code> y <code>UiAutomator</code>.</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <!-- FLUJO DE TRABAJO -->
-    <section class="sec" aria-labelledby="h-proceso">
-      <div class="sec-head">
-        <p class="sec-tag">06 · Operativa directa y sin burocracia</p>
-        <h2 id="h-proceso">Cómo trabajamos desde el primer correo hasta el re-test final</h2>
-      </div>
-
-      <div class="grid-4">
+      <div class="grid-4" style="margin-top: 22px;">
         <div class="card">
-          <span class="step-num">PASO 01</span>
-          <h3>Alcance en 24 h</h3>
-          <p>Me enviáis la URL de producción, entorno staging o binario móvil. Confirmo alcance exacto, fecha de entrega y confidencialidad (NDA si lo requerís).</p>
+          <span class="step-num">01 · ALCANCE (24 H)</span>
+          <h3>Recepción de URL o app</h3>
+          <p>Envías la URL o binario de preproducción. Confirmo alcance, fecha exacta de entrega y acuerdo de confidencialidad si lo necesitáis.</p>
         </div>
         <div class="card">
-          <span class="step-num">PASO 02</span>
-          <h3>Ejecución en mesa</h3>
-          <p>Recorro manualmente el embudo en los cuatro terminales físicos grabando en vídeo limpio cada bloqueo vocal, visual, táctil o de validación.</p>
+          <span class="step-num">02 · MESA FÍSICA</span>
+          <h3>Inspección en 4 equipos</h3>
+          <p>Ejecuto manualmente el recorrido completo de compra grabando en MP4 limpio cada bloqueo vocal, táctil o de escalado al 200%.</p>
         </div>
         <div class="card">
-          <span class="step-num">PASO 03</span>
-          <h3>Informe + Código</h3>
-          <p>En 4 días (Marca Blanca) o 5 días (Pyme) recibís la matriz priorizada por cláusula UNE-EN 301 549, los vídeos MP4 y los parches de código exactos.</p>
+          <span class="step-num">03 · CÓDIGO (4-5 DÍAS)</span>
+          <h3>Entrega accionable</h3>
+          <p>Recibís matriz priorizada por cláusula legal, vídeos adjuntos y parches exactos de código (en marca blanca pura o formato pyme).</p>
         </div>
         <div class="card">
-          <span class="step-num">PASO 04</span>
+          <span class="step-num">04 · VERIFICACIÓN</span>
           <h3>Re-test incluido</h3>
-          <p>Una vez subidos los cambios por vuestro equipo, repito las pruebas en hardware real para certificar que cada bloqueo ha quedado cerrado.</p>
+          <p>Tras subir vuestros ajustes, vuelvo a pasar el flujo en los terminales físicos para validar que cada punto queda cerrado.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN D: CONTACTO DIRECTO -->
+    <!-- SECCIÓN 07: CONTACTO DIRECTO -->
     <section class="sec" id="contacto" aria-labelledby="h-contacto">
-      <div class="contact-panel">
-        <p class="sec-tag">07 · Trato directo con el especialista (cero intermediarios comerciales)</p>
-        <h2 id="h-contacto">Contacto directo con Francisco Javier Molina Serrano</h2>
+      <div class="contact-panel dark-zone">
+        <p class="sec-tag">07 · Contacto directo sin intermediarios ni rastreadores</p>
+        <h2 id="h-contacto">Habla directamente con Francisco Javier Molina Serrano</h2>
         <p>
-          Respondo personalmente en menos de 24 horas laborables. Sin formularios invasivos, sin listas de spam y sin llamadas comerciales no solicitadas. Indica si escribes desde un estudio de desarrollo o desde una tienda online:
+          Quien te responde al correo es quien conecta los terminales y redacta el código de remediación. Respondo en menos de 24 horas laborables:
         </p>
 
         <!-- EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es -->
@@ -1299,14 +1783,14 @@
           <a class="email-pill" href="mailto:frankmolinaser@gmail.com">frankmolinaser@gmail.com</a>
         </div>
 
-        <div class="cta-group">
+        <div class="cta-group" style="margin-bottom: 0;">
           <a class="btn btn-primary" href="mailto:frankmolinaser@gmail.com?subject=Estudio%20Web%20%C2%B7%20Marca%20Blanca%20750%E2%82%AC%20o%20Clip%2015s&amp;body=Hola%20Javier%2C%0A%0AEscribo%20desde%20un%20estudio%20web.%20Nos%20interesa%20la%20modalidad%20Marca%20Blanca%20(750%20EUR%20%2B%20IVA)%20%2F%20clip%20de%2015%20segundos%20sobre%3A%0A%0A-%20URL%20o%20proyecto%3A%20%0A-%20Stack%3A%20%0A">
-            Escribir como Estudio Web (Marca Blanca)
+            Contacto Estudio Web (Marca Blanca)
           </a>
-          <a class="btn btn-dark" href="mailto:frankmolinaser@gmail.com?subject=Pyme%20E-Commerce%20%C2%B7%20Auditoria%20Embudo%20890%E2%82%AC&amp;body=Hola%20Javier%2C%0A%0AEscribo%20desde%20una%20tienda%20online.%20Queremos%20presupuesto%20cerrado%20para%20la%20Auditoria%20de%20Embudo%20(890%20EUR%20%2B%20IVA)%3A%0A%0A-%20URL%20de%20la%20tienda%3A%20%0A-%20Sector%3A%20%0A">
-            Escribir como Pyme E-Commerce
+          <a class="btn btn-ghost-dark" href="mailto:frankmolinaser@gmail.com?subject=Pyme%20E-Commerce%20%C2%B7%20Auditoria%20Embudo%20890%E2%82%AC&amp;body=Hola%20Javier%2C%0A%0AEscribo%20desde%20una%20tienda%20online.%20Queremos%20solicitar%20la%20Auditoria%20de%20Embudo%20(890%20EUR%20%2B%20IVA)%3A%0A%0A-%20URL%20de%20la%20tienda%3A%20%0A-%20Sector%3A%20%0A">
+            Contacto Pyme E-Commerce
           </a>
-          <a class="btn btn-outline" href="muestra-marca-blanca.pdf">
+          <a class="btn btn-ghost-dark" href="muestra-marca-blanca.pdf">
             Abrir muestra PDF (/muestra-marca-blanca.pdf)
           </a>
         </div>
@@ -1320,7 +1804,7 @@
       <div>
         <strong>Francisco Javier Molina Serrano</strong> · Especialista QA Independiente · Laboratorio de Dispositivos Móviles Físicos (España).
         <div class="audit-seal">
-          VERIFICACIÓN PROPIA: Score 0/100 fallos UNE-EN 301 549 · Reflow 200% (+0 px) · 0 cookies · 0 trackers
+          AUTO-AUDITORÍA VERIFICADA: Score 0/100 fallos UNE-EN 301 549 · Desborde 200%: +0 px · 0 cookies · 0 trackers
         </div>
       </div>
       <div>
@@ -1328,10 +1812,151 @@
           <!-- EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es -->
           <a class="footer-link" href="mailto:frankmolinaser@gmail.com">frankmolinaser@gmail.com</a>
           <a class="footer-link" href="muestra-marca-blanca.pdf">Muestra Marca Blanca (PDF)</a>
-          <a class="footer-link" href="#contenido-principal">Volver arriba</a>
+          <a class="footer-link" href="#contenido-principal">Ir arriba</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      // 1. Control accesible de vídeo del banco físico + respeto estricto a prefers-reduced-motion
+      var vid = document.getElementById('hero-bench-video');
+      var vidBtn = document.getElementById('toggle-video-btn');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (vid && vidBtn) {
+        if (reduceMotion) {
+          vid.removeAttribute('autoplay');
+          vid.pause();
+          vidBtn.textContent = 'Reproducir vídeo';
+          vidBtn.setAttribute('aria-pressed', 'true');
+        }
+        vidBtn.addEventListener('click', function () {
+          if (vid.paused) {
+            vid.play();
+            vidBtn.textContent = 'Pausar vídeo';
+            vidBtn.setAttribute('aria-pressed', 'false');
+          } else {
+            vid.pause();
+            vidBtn.textContent = 'Reproducir vídeo';
+            vidBtn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+
+      // 2. Pestañas accesibles del inspector comparativo (soporte clic + flechas izquierda/derecha)
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[role="tab"]'));
+      function activateTab(selectedTab, moveFocus) {
+        tabs.forEach(function (tab) {
+          var active = tab === selectedTab;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          var panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) {
+            if (active) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          }
+        });
+        if (moveFocus) {
+          selectedTab.focus();
+        }
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          }
+        });
+      });
+
+      // 3. Reproductor accesible para locución comparativa VoiceOver
+      var audio = document.getElementById('vo-demo-audio');
+      var audioBtn = document.getElementById('play-vo-btn');
+      if (audio && audioBtn) {
+        audioBtn.addEventListener('click', function () {
+          if (audio.paused) {
+            audio.play();
+            audioBtn.textContent = 'Detener audio comparativo';
+          } else {
+            audio.pause();
+            audio.currentTime = 0;
+            audioBtn.textContent = 'Escuchar comparativa VoiceOver (17 s)';
+          }
+        });
+        audio.addEventListener('ended', function () {
+          audioBtn.textContent = 'Escuchar comparativa VoiceOver (17 s)';
+        });
+      }
+
+      // 4. Verificador rápido Ley 11/2023 (100% local, cero rastreo)
+      var currentProfile = 'agency';
+      var currentState = 'overlay';
+      var profileBtns = Array.prototype.slice.call(document.querySelectorAll('.choice-btn[data-profile]'));
+      var stateBtns = Array.prototype.slice.call(document.querySelectorAll('.choice-btn[data-state]'));
+      var outTitle = document.getElementById('chk-title');
+      var outBody = document.getElementById('chk-body');
+      var outCta = document.getElementById('chk-cta');
+
+      function updateChecker() {
+        if (!outTitle || !outBody || !outCta) return;
+        if (currentProfile === 'agency') {
+          outTitle.textContent = 'Modalidad recomendada: Marca Blanca para Estudio Web (750 € + IVA · 4 días hábiles)';
+          if (currentState === 'launch') {
+            outBody.textContent = 'Momento óptimo antes de publicar: envíame la URL de staging o preproducción para grabaros sin coste un clip de 15 segundos en móvil físico. Con la auditoría en Marca Blanca entregáis el proyecto limpio de bloqueos UNE-EN 301 549 bajo vuestro propio sello.';
+          } else {
+            outBody.textContent = 'Si vuestro cliente supera 10 empleados o 2 M€ de facturación, ni Lighthouse ni un widget overlay cubren el Art. 30 de la Ley 11/2023 (multas de 30.001 € a 90.000 €). Recibís documento 100% sin logotipo de MolinaQA, parches para vuestro stack, vídeos MP4 y 1 re-test incluido (reventa habitual: 1.800 € a 3.000 € + IVA).';
+          }
+          outCta.textContent = 'Pedir clip gratuito de 15 s / Marca Blanca (750 € + IVA)';
+          outCta.setAttribute('href', 'mailto:frankmolinaser@gmail.com?subject=Marca%20Blanca%20Estudio%20Web%20(750%E2%82%AC)%20%C2%B7%20Clip%2015s');
+        } else if (currentProfile === 'pyme') {
+          outTitle.textContent = 'Sujeto obligado Ley 11/2023 · Recomendado: Embudo Pyme E-Commerce (890 € + IVA · 5 días hábiles)';
+          if (currentState === 'overlay') {
+            outBody.textContent = 'Atención técnica: al superar 10 empleados o 2 M€ estáis obligados desde el 28 de junio de 2025, y los widgets flotantes no entran en Redsys/Stripe/Bizum ni corrigen user-scalable=no. Auditamos manualmente todo el embudo en iOS y Android físicos con guía clara para vuestro informático y 1 re-test incluido.';
+          } else {
+            outBody.textContent = 'Al superar el umbral de microempresa (+10 empleados o +2 M€), el Título I de la Ley 11/2023 exige cumplir UNE-EN 301 549 (sanciones graves de 30.001 € a 90.000 € vía RDL 1/2013). Revisamos buscador, filtros, variantes, carrito y pago con vídeos MP4 y 1 revisión posterior incluida.';
+          }
+          outCta.textContent = 'Solicitar Auditoría de Embudo Pyme (890 € + IVA)';
+          outCta.setAttribute('href', 'mailto:frankmolinaser@gmail.com?subject=Auditoria%20Embudo%20Pyme%20E-Commerce%20(890%E2%82%AC)');
+        } else {
+          outTitle.textContent = 'Exención legal general (Microempresa < 10 empleados y < 2 M€)';
+          outBody.textContent = 'Respuesta honesta: si no superáis ni 10 trabajadores ni 2 M€ anuales (ni pertenecéis a un grupo empresarial que los supere), estáis exentos del régimen sancionador del Título I de la Ley 11/2023. Solo necesitaríais auditar si presentáis la tienda a subvenciones públicas, licitaciones o queréis eliminar fugas de conversión en móvil.';
+          outCta.textContent = 'Consultar caso puntual por correo';
+          outCta.setAttribute('href', 'mailto:frankmolinaser@gmail.com?subject=Consulta%20Puntual%20QA%20Movil');
+        }
+      }
+
+      profileBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentProfile = btn.getAttribute('data-profile');
+          profileBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          updateChecker();
+        });
+      });
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentState = btn.getAttribute('data-state');
+          stateBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          updateChecker();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
