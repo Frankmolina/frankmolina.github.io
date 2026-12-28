@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francisco Javier Molina Serrano · Laboratorio QA Móvil y Accesibilidad Ley 11/2023</title>
+  <meta name="description" content="Especialista QA independiente con banco físico iOS y Android en España. Auditorías técnicas UNE-EN 301 549 (Ley 11/2023) para pymes de e-commerce y marca blanca para estudios web.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #1e40af;
+      --accent-bg: #eff6ff;
+      --alert-text: #991b1b;
+      --alert-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: var(--text); background: var(--bg); }
+    body { margin: 0; padding: 0; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--text);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-weight: 700;
+      border-radius: 6px;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; outline: 3px solid var(--accent); outline-offset: 2px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 2px solid var(--text); padding: 28px 0 22px; background: var(--surface); }
+    .kicker { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0 0 6px; }
+    h1 { font-size: clamp(1.55rem, 3.6vw, 2.15rem); line-height: 1.2; margin: 0 0 12px; font-weight: 800; }
+    .lead { font-size: 1.05rem; color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: #1e3a8a; border-color: #1e3a8a; }
+    .btn-secondary { background: #ffffff; color: var(--accent); }
+    .btn-secondary:hover { background: var(--accent-bg); }
+    main { padding: 32px 0 44px; }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 1.32rem; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.08rem; margin: 0 0 8px; }
+    p { margin: 0 0 12px; }
+    .notice {
+      background: var(--alert-bg);
+      border-left: 4px solid var(--alert-text);
+      padding: 14px 16px;
+      border-radius: 4px;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .notice strong { color: var(--alert-text); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card-highlight {
+      background: #ffffff;
+      border: 2px solid var(--text);
+    }
+    .price-tag {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 7px; color: var(--muted); }
+    li strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; }
+    th { background: var(--text); color: #ffffff; padding: 10px 12px; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    code { background: #e2e8f0; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; color: var(--text); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header>
+    <div class="wrap">
+      <p class="kicker">Especialista QA Independiente · Banco Físico iOS y Android (España)</p>
+      <h1>Francisco Javier Molina Serrano</h1>
+      <p class="lead">
+        Auditoría práctica de accesibilidad móvil y web bajo la <strong>Ley 11/2023</strong> (norma <code>UNE-EN 301 549</code>) sobre dispositivos físicos reales. Pensado para pymes de comercio electrónico sin departamento propio de QA y como socio técnico en marca blanca para estudios de desarrollo.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:frankmolinaser@gmail.com?subject=Consulta%20Auditoria%20Ley%2011%2F2023">Contactar por correo directo</a>
+        <a class="btn btn-secondary" href="muestra-marca-blanca.pdf">Ver muestra de informe técnico (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="wrap">
+    <div class="notice" role="region" aria-label="Alcance legal Ley 11/2023">
+      <strong>Quién está obligado en España desde el 28 de junio de 2025:</strong> el Título I de la Ley 11/2023 aplica a cualquier comercio electrónico o servicio digital que supere <strong>10 empleados</strong> o <strong>2 millones de euros</strong> de facturación anual (quedando exentas solo las microempresas por debajo de ambos límites). Los botones flotantes tipo <em>overlay</em> no modifican la semántica del carrito ni del pago móvil y dejan expuesta a la tienda ante inspecciones de Consumo (RDL 1/2013).
+    </div>
+
+    <section aria-labelledby="sec-servicios">
+      <h2 id="sec-servicios">Modalidades de Trabajo (Tarifa Cerrada, Sin Igualas)</h2>
+      <div class="grid-2">
+        <article class="card card-highlight">
+          <span class="price-tag">750 € + IVA · Marca Blanca (4 días)</span>
+          <h3>Para Estudios Web y Agencias Pequeñas</h3>
+          <p>Si lleváis tiendas en Shopify, PrestaShop, WooCommerce o apps a medida y un cliente os pide cumplir la Ley 11/2023 o justificar accesibilidad real, ejecuto las pruebas físicas por vosotros sin consumir horas de vuestros programadores.</p>
+          <ul>
+            <li><strong>Documento 100% sin mi logotipo:</strong> listo para entregar con la marca de vuestro estudio (reventa habitual entre 1.800 € y 3.000 €).</li>
+            <li><strong>Guía directa al grano:</strong> plantilla o componente exacto a tocar en Liquid, PHP, React o Flutter, con el fragmento corregido.</li>
+            <li><strong>Vídeos MP4 en móvil físico + 1 revisión posterior</strong> cuando subáis los ajustes a producción.</li>
+          </ul>
+        </article>
+
+        <article class="card card-highlight">
+          <span class="price-tag">890 € + IVA · Pyme E-Commerce (5 días)</span>
+          <h3>Para Tiendas Online sin Equipo QA Propio</h3>
+          <p>Revisión manual completa del camino real de venta: buscador, filtros, elección de talla o variante, carrito, formulario de envío y pasarela de pago (Redsys, Stripe, Bizum, PayPal).</p>
+          <ul>
+            <li><strong>Sin jerga inútil:</strong> un listado priorizado listo para que vuestro informático o agencia habitual lo deje resuelto en pocos días.</li>
+            <li><strong>Grabación real de cada bloqueo:</strong> vídeos cortos desde iPhone y Samsung mostrando exactamente dónde se atasca un comprador con lector de voz o letra al 200%.</li>
+            <li><strong>Comprobación final incluida</strong> tras las correcciones para respaldar vuestra Declaración de Accesibilidad.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-banco">
+      <h2 id="sec-banco">Banco Físico de Pruebas (No Emuladores de Navegador)</h2>
+      <p>Los test automáticos como Lighthouse solo leen código estático en ordenador y pasan por alto modales que atrapan el foco, teclados virtuales que tapan el botón de pagar o apps nativas. Todas las pruebas se graban sobre terminales reales:</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Entorno Apple iOS / iPadOS (XCUITest)</h3>
+          <ul>
+            <li><strong>iPhone SE (3ª Gen · 375 × 667 pt):</strong> terminal de referencia para detectar roturas de diseño y solapamientos con texto al 200% (<code>Cl. 9.1.4.4</code> y <code>9.1.4.10</code>).</li>
+            <li><strong>iPhone 15 Pro Max:</strong> recorrido real con <code>VoiceOver</code> activo, gestos táctiles y áreas seguras en Safari móvil y apps nativas.</li>
+            <li><strong>iPad (10ª Gen):</strong> verificación de rotación horizontal/vertical obligatoria (<code>Cl. 9.1.3.4</code>) y navegación por foco externo.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Entorno Android Físico (UiAutomator)</h3>
+          <ul>
+            <li><strong>Samsung Galaxy S23 Ultra (Perfil QA aislado):</strong> auditoría del árbol nativo con <code>TalkBack</code> real en Chrome Android y binarios APK (<code>Capítulo 11 UNE-EN 301 549</code>).</li>
+            <li><strong>Escalado nativo Android 200%:</strong> comprobación real de fuentes del sistema y tamaño mínimo táctil de botones (<code>24 × 24 px</code> legales / <code>44 pt</code> recomendados).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-diferencia">
+      <h2 id="sec-diferencia">Qué Cazamos en Móvil Real Frente a un Escáner Automático</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Punto crítico de venta</th>
+              <th scope="col">Escáner web / Widget Overlay</th>
+              <th scope="col">Prueba física iPhone + Samsung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cesta lateral y selector de variantes</strong></td>
+              <td>Suele marcar 95/100 porque no abre menús dinámicos ni simula voz.</td>
+              <td>Detecta si el icono de carrito está mudo en VoiceOver o si el usuario no puede elegir talla ni cerrar el cajón lateral.</td>
+            </tr>
+            <tr>
+              <td><strong>Pantalla de pago con letra grande (200%)</strong></td>
+              <td>No mide cuánto espacio comen las barras fijas, el chat flotante ni el aviso de cookies.</td>
+              <td>Comprueba en 375 pt reales si el botón «Pagar ahora» desaparece fuera del borde o queda bloqueado.</td>
+            </tr>
+            <tr>
+              <td><strong>Ampliación táctil con dos dedos</strong></td>
+              <td>Los widgets externos prometen lupas propias pero dejan intacto el bloqueo del navegador.</td>
+              <td>Verifica el pellizco nativo exigido por <code>UNE-EN 301 549 Cl. 9.1.4.4</code> en Safari iOS y Chrome Android.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Francisco Javier Molina Serrano</strong> · QA Funcional y Accesibilidad Móvil en Dispositivos Reales (España)
+      </div>
+      <div>
+        Contacto directo: <a href="mailto:frankmolinaser@gmail.com">frankmolinaser@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
