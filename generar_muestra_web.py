@@ -4,8 +4,8 @@ import base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-# EMAIL_CONTACTO: sustituir frankmolinaser@gmail.com por javier@molinaqa.es cuando esté activo
-CONTACT_EMAIL = "frankmolinaser@gmail.com"
+# Correo corporativo activo en producción
+CONTACT_EMAIL = "javier@molinaqa.es"
 
 
 def build_html(bench_data_uri: str) -> str:

@@ -1,0 +1,7 @@
+# Scripts internos y temporales (no publicar en GitHub Pages)
+activar_correo_molinaqa.py
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.log
